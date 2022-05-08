@@ -41,26 +41,3 @@ CMake Warning:
 ````
 * `cmake --build .`
 * `cmake --build . --target install`
-
-* My complete wscript.config on Macos BigSur is the following
-```c++
-LLVM_CONFIG_BINARY = '/opt/clasp/bin/llvm-config'
-USE_PARALLEL_BUILD = True
-DEBUG_OPTIONS = [  "DEBUG_RELEASE"
-                  ,"DEBUG_BCLASP_LISP"
-                  ,"DEBUG_CCLASP_LISP"
-                  ,"DEBUG_COMPILER"
-                  ,"DEBUG_GUARD"
-                  ,"DEBUG_VERIFY_MODULES"
-# other useful options for debugging
-                  ,"USE_HUMAN_READABLE_BITCODE"
-                  ,"DEBUG_JIT_LOG_SYMBOLS"
-                  ,"DEBUG_ASSERT_TYPE_CAST"
-                  ]
-REQUIRE_LIBFFI = True
-INCLUDES = [ "/Library/Developer/CommandLineTools/usr/include/c++/v1/",
-             "/Library/Developer/CommandLineTools/SDKs/MacOSX11.3.sdk/usr/include",
-             "/opt/clasp-support/include"]
-CPPFLAGS = [ "-Wno-nullability-completeness" ]
-LINKFLAGS = ["-L/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib" , "-L/opt/clasp-support/lib"]
-````
