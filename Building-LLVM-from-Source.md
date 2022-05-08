@@ -64,10 +64,3 @@ INCLUDES = [ "/Library/Developer/CommandLineTools/usr/include/c++/v1/",
 CPPFLAGS = [ "-Wno-nullability-completeness" ]
 LINKFLAGS = ["-L/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib" , "-L/opt/clasp-support/lib"]
 ````
-* in wscript I had to change
- 
-`XCODE_SDK = "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.1.sdk"`
-
-to
-
-`XCODE_SDK "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.sdk"`
