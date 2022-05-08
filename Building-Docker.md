@@ -1,12 +1,11 @@
 Clasp can also build and run in a Docker Container.
 
-Here is a Dockerfile (based o a file `yitzi` kindly provided) for creating a contaier with clasp: I you have more memory than 12 GB, you might run more things in parallel (should be quicker) with the following values in the Dockerfile
+Here is a Dockerfile (based on a file `yitzi` kindly provided) for creating a container with clasp: If you have more memory than 12 GB, you might run more things in parallel (should be quicker) with the following values in the Dockerfile
 * `./koga --jobs=4 ` & 
 * `ninja -j 4 -C build`
 
 The Dockerfile is for Ubuntu 22.04 LTS (Jammy Jellyfish)
-```
-
+```dockerfile
 FROM ubuntu:jammy
 
 SHELL ["/bin/bash", "-c"]
