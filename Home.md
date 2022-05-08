@@ -4,6 +4,7 @@ Welcome to the clasp wiki!
 
 - [Installing Using a Package Manager](https://github.com/clasp-developers/clasp/wiki/Installing-Using-a-Package-Manager)
 - [Building and Installing from Source](https://github.com/clasp-developers/clasp/wiki/Building-and-Installing-from-Source)
+- [Building with Docker](https://github.com/clasp-developers/clasp/wiki/Building-Docker)
 - [Building LLVM from Source](https://github.com/clasp-developers/clasp/wiki/Building-LLVM-from-Source)
 
 # Documentation
