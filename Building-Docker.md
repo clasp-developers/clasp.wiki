@@ -55,3 +55,5 @@ To create the docker container:
 
 To run it:
 * `docker run --name test -it clasp`
+* in the container run clasp with `/home/app/clasp/build/boehmprecise/clasp`
+* or install with `sudo ninja -C build install` (could also be added to the Dockerfile)
