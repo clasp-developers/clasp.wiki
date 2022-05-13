@@ -11,7 +11,7 @@ The build requirements of clasp must be installed before beginning the build. Fo
 
 # Building and Installing
 
-Start with a clean Clasp clone on the `main` branch. Then execute the following steps...
+Start with a clean Clasp clone (https://github.com/clasp-developers/clasp) on the `main` branch. Then execute the following steps...
 
 1. Configure the system and create the build files with `./koga`
 2. Build the system with `ninja -C build`
