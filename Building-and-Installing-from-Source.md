@@ -8,7 +8,7 @@ The build requirements of clasp must be installed before beginning the build. Fo
 `pacman -S binutils boost clang gmp fmt libbsd libffi libunwind llvm ncurses ninja sbcl`
 
 ## Debian/Ubuntu
-`apt install -y binutils-gold clang-13 libfmt-dev libboost-dev libbsd-dev libclang-cpp13-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build sbcl zlib1g-dev`
+`apt install -y binutils-gold clang-13 libclang-13-dev libfmt-dev libboost-dev libbsd-dev libclang-cpp13-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build sbcl zlib1g-dev`
 
 Also: `apt-get install pkgconf`
 
