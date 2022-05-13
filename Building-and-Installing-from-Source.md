@@ -26,6 +26,9 @@ Start with a clean Clasp clone (https://github.com/clasp-developers/clasp) on th
 2. Build the system with `ninja -C build`
 3. Install the system with `sudo ninja -C build install`
 
+## WSL2 (Windows Subsystem For Linux 2) notes
+exposeClasses1.cc uses a lot of memory to compile.  On Windows machines with 16GB running WSL2 we see that compilation get killed because it uses too much memory.  Try `ninja -j 4 -C build` or `ninja -j 2 -C build` to see if it will build without getting killed.
+
 # Variants
 
 The default build target is `cclasp-boehmprecise`. This builds iclasp, then aclasp, then bclasp, then cclasp using the Boehm garbage collector in precise mode. The suffix after the dash is a called a variant. The current available variants are:
