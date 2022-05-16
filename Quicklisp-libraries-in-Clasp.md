@@ -6,7 +6,8 @@ Initially based on http://blog.quicklisp.org/2018/03/download-stats-for-february
 
 ````
 #! /bin/bash
-time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :alexandria-tests :verbose nil)" --eval "(alexandria-tests::run-tests :compiled nil)" --eval "(alexandria-tests::run-tests :compiled t)"  --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
+#export lisp="/Users/karstenpoeck/lisp/compiler/clasp-koga/build/boehmprecise/clasp"
+time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :alexandria  :verbose nil)" --eval "(asdf:test-system (asdf:find-system :alexandria))"  --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
 time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :closer-mop :verbose nil)" --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
 time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :babel-tests :verbose nil)" --eval "(babel-tests:run)" --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
 time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :cl-ppcre/test :verbose nil)" --eval "(cl-ppcre-test::run-all-tests)" --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
@@ -142,5 +143,5 @@ time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/s
 time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :asdf-system-connections)"  --eval "(asdf:test-system (asdf:find-system :asdf-system-connections))" --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
 time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "(ql:quickload :metatilities-base)"  --eval "(asdf:test-system (asdf:find-system :metatilities-base))" --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
 #tries to redefine eclector
-time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "#+clasp (asdf:register-immutable-system :eclector)" --eval "#+clasp (asdf:register-immutable-system :eclector-concrete-syntax-tree)" --eval "(ql:quickload :staple)"  --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
+time $lisp --eval "(require :asdf)" --eval "(load (merge-pathnames \"quicklisp/setup.lisp\" (user-homedir-pathname)))" --eval "#+clasp (asdf:register-immutable-system :eclector) #-clasp nil" --eval "#+clasp (asdf:register-immutable-system :eclector-concrete-syntax-tree) #-clasp nil" --eval "(ql:quickload :staple)"  --eval "#+clasp (ext:quit) #+sbcl (SB-EXT:QUIT)"
 ````
