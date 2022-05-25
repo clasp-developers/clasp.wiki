@@ -16,7 +16,7 @@ Once yay is installed you can installation Clasp with `yay clasp-cl-git` or Clas
 
 # Installing from the Nightly Package Repository
 
-Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST and complete about 6:00 AM EST. Currently packages are built for Ubuntu 22.04, Debian Bookworm (currently in testing), and Arch. To add the package repository to your local package repository list and install either Clasp or Cando execute one of the following commands in a shell.
+Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST and take about 4 hours to complete. Currently packages are built for Ubuntu 22.04, Debian Bookworm (in testing), and Arch. To add the package repository to your local system and install either Clasp or Cando execute one of the following commands in a shell.
 
 - Ubuntu/Debian
   - Clasp: `bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-clasp.sh)"`
