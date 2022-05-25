@@ -5,18 +5,24 @@ This page documents the steps needed to build and install Clasp using the source
 The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-13 is required. If your system does not provide LLVM-13 via its package manager then you will need to build it first.
 
 ## Arch
-`pacman -S binutils boost clang gmp fmt libbsd libffi libunwind llvm ncurses ninja sbcl`
+```sh
+pacman -S binutils boost clang gmp fmt libbsd libffi libunwind llvm ncurses ninja sbcl
+```
 
 ## Debian/Ubuntu
-`apt install -y binutils-gold clang-13 libclang-13-dev libfmt-dev libboost-dev libbsd-dev libclang-cpp13-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build sbcl zlib1g-dev`
-
-Also: `apt-get install pkg-config` or `apt-get install pkgconf`
+```sh
+apt install -y binutils-gold clang-13 libclang-13-dev libfmt-dev libboost-dev libbsd-dev libclang-cpp13-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build sbcl zlib1g-dev pkg-config
+```
 
 ## Fedora
-`dnf install boost-devel clang elfutils-libelf-devel fmt-devel gmp-devel libbsd-devel libffi-devel libunwind-devel llvm-devel ncurses-devel ninja-build sbcl zlib-devel`
+```sh
+dnf install boost-devel clang elfutils-libelf-devel fmt-devel gmp-devel libbsd-devel libffi-devel libunwind-devel llvm-devel ncurses-devel ninja-build sbcl zlib-devel
+```
 
 ## MacOS 
-`brew install boost gmp fmt libffi libunwind-headers llvm ninja pkg-config sbcl`
+```sh
+brew install boost gmp fmt libffi libunwind-headers llvm ninja pkg-config sbcl
+```
 
 # Building and Installing
 
