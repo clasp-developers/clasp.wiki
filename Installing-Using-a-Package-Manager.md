@@ -5,7 +5,7 @@ Work is in progress to enable build and installing Clasp/Cando from package mana
 Installing Clasp on Arch can be done using an AUR helper such as [yay](https://github.com/Jguer/yay). Building in this manner using
 the [clasp-cl-git](https://aur.archlinux.org/packages/clasp-cl-git/) package will build Clasp while [cando-git](https://aur.archlinux.org/packages/cando-git/) will build Clasp and Cando. If you do not have yay installed you can install via the following commands.
 
-```
+```bash
 pacman -S --needed git base-devel
 git clone https://aur.archlinux.org/yay.git
 cd yay
@@ -19,8 +19,20 @@ Once yay is installed you can installation Clasp with `yay clasp-cl-git` or Clas
 Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST and take about 4 hours to complete. Currently packages are built for Ubuntu 22.04, Debian Bookworm (in testing), and Arch. To add the package repository to your local system and install either Clasp or Cando execute one of the following commands in a shell.
 
 - Ubuntu/Debian
-  - Clasp: `bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-clasp.sh)"`
-  - Cando: `bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-cando.sh)"`
+  - Clasp
+    ```bash
+    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-clasp.sh)"
+    ```
+  - Cando
+    ```bash
+    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-cando.sh)"
+    ```
 - Arch
-  - Clasp: `bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/arch-clasp.sh)"`
-  - Cando: `bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/arch-cando.sh)"`
+  - Clasp
+    ```bash
+    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/arch-clasp.sh)"
+    ```
+  - Cando
+    ```bash
+    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/arch-cando.sh)"
+    ```
