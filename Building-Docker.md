@@ -25,7 +25,7 @@ RUN apt-get dist-upgrade -y
 RUN apt-get install -o Dpkg::Options::="--force-overwrite" -y \
 	binutils-gold clang-13 libboost-dev libbsd-dev libclang-cpp13-dev \
 	libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build \
-	sbcl zlib1g-dev sudo locales wget git pkg-config libclang-13-dev fmt
+	sbcl zlib1g-dev sudo locales wget git pkg-config libclang-13-dev libfmt-dev
 
              
 RUN echo 'en_US.UTF-8 UTF-8' >/etc/locale.gen
