@@ -14,7 +14,19 @@ makepkg -si
 
 Once yay is installed you can installation Clasp with `yay clasp-cl-git` or Clasp and Cando with `yay cando-git`.
 
-# Installing from the Nightly Package Repository
+# Installing from the Nightly Homebrew Tap
+
+Binary packages for MacOS Catalina, Big Sur and Monterey are available from the `clasp-developers/clasp` tap. To install Clasp do the following:
+```bash
+brew install clasp-developers/clasp/clasp-cl
+```
+To install Cando do the following
+```bash
+brew install clasp-developers/clasp/cando
+```
+These Homebrew formula can be built from source by adding the `--build-from-source` option and can be built directly the most recent commit by adding the `--HEAD` option.
+
+# Installing from the Nightly Linux Package Repository
 
 Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST and take about 4 hours to complete. Currently packages are built for Ubuntu 22.04, Debian Bookworm (in testing), and Arch. To add the package repository to your local system and install either Clasp or Cando execute one of the following commands in a shell. You may need to prefix these commands with `sudo` for root access.
 
@@ -27,23 +39,50 @@ Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST
   bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/cando.sh)"
   ```
 
-If these scripts fail to detect your Operating System then use one of the following scripts.
+If these scripts fail to detect your Operating System then you can install manually via one of the following.
 
-- Ubuntu/Debian
+- Debian Bookworm
   - Clasp
     ```bash
-    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-clasp.sh)"
+    curl -fsSL https://www.thirdlaw.tech/pkg/key.gpg | gpg --yes --dearmor --output /etc/apt/trusted.gpg.d/thirdlaw.gpg
+    add-apt-repository "deb https://www.thirdlaw.tech/pkg/bookworm/ ./"
+    apt-get update
+    apt-get install clasp-cl
     ```
   - Cando
     ```bash
-    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/deb-cando.sh)"
+    curl -fsSL https://www.thirdlaw.tech/pkg/key.gpg | gpg --yes --dearmor --output /etc/apt/trusted.gpg.d/thirdlaw.gpg
+    add-apt-repository "deb https://www.thirdlaw.tech/pkg/bookworm/ ./"
+    apt-get update
+    apt-get install cando
+    ```
+- Ubunty Jammy
+  - Clasp
+    ```bash
+    curl -fsSL https://www.thirdlaw.tech/pkg/key.gpg | gpg --yes --dearmor --output /etc/apt/trusted.gpg.d/thirdlaw.gpg
+    add-apt-repository "deb https://www.thirdlaw.tech/pkg/jammy/ ./"
+    apt-get update
+    apt-get install clasp-cl
+    ```
+  - Cando
+    ```bash
+    curl -fsSL https://www.thirdlaw.tech/pkg/key.gpg | gpg --yes --dearmor --output /etc/apt/trusted.gpg.d/thirdlaw.gpg
+    add-apt-repository "deb https://www.thirdlaw.tech/pkg/jammy/ ./"
+    apt-get update
+    apt-get install cando
     ```
 - Arch
   - Clasp
     ```bash
-    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/arch-clasp.sh)"
+    curl -fsSL https://www.thirdlaw.tech/pkg/key.gpg | pacman-key --add -
+    pacman-key --lsign-key 009C1F20737D81230A0928CBC812E10EC39DF202
+    echo -e "\n[thirdlaw]\nServer = https://www.thirdlaw.tech/pkg/arch\n" >>/etc/pacman.conf
+    pacman -Sy --noconfirm clasp-cl-git
     ```
   - Cando
     ```bash
-    bash -c "$(curl -fsSL https://www.thirdlaw.tech/pkg/arch-cando.sh)"
+    curl -fsSL https://www.thirdlaw.tech/pkg/key.gpg | pacman-key --add -
+    pacman-key --lsign-key 009C1F20737D81230A0928CBC812E10EC39DF202
+    echo -e "\n[thirdlaw]\nServer = https://www.thirdlaw.tech/pkg/arch\n" >>/etc/pacman.conf
+    pacman -Sy --noconfirm cando-git
     ```
