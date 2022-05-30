@@ -16,7 +16,7 @@ Once yay is installed you can installation Clasp with `yay clasp-cl-git` or Clas
 
 # Installing from the Nightly Homebrew Tap
 
-Binary packages for MacOS Catalina, Big Sur and Monterey are available from the `clasp-developers/clasp` tap. To install Clasp do the following:
+Binary packages for MacOS Catalina, Big Sur and Monterey are available from the `clasp-developers/clasp` tap. Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST and take about 4 hours to complete. To install Clasp do the following:
 ```bash
 brew install clasp-developers/clasp/clasp-cl
 ```
@@ -28,7 +28,7 @@ These Homebrew formula can be built from source by adding the `--build-from-sour
 
 # Installing from the Nightly Linux Package Repository
 
-Binary packages for Clasp and Cando are built nightly starting about 2:00 AM EST and take about 4 hours to complete. Currently packages are built for Ubuntu 22.04, Debian Bookworm (in testing), and Arch. To add the package repository to your local system and install either Clasp or Cando execute one of the following commands in a shell. You may need to prefix these commands with `sudo` for root access.
+Binary packages for Clasp and Cando for Linux are built nightly starting about 2:00 AM EST and take about 4 hours to complete. Currently packages are built for Ubuntu 22.04, Debian Bookworm (in testing), and Arch. To add the package repository to your local system and install either Clasp or Cando execute one of the following commands in a shell. You may need to prefix these commands with `sudo` for root access.
 
 - Clasp
   ```bash
