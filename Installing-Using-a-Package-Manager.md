@@ -26,7 +26,7 @@ brew install clasp-developers/clasp/cando
 ```
 These Homebrew formula can be built from source by adding the `--build-from-source` option and can be built directly the most recent commit by adding the `--HEAD` option.
 
-After the initial install to upgrade to the latest nightly build use `brew update && brew upgrade`. The `brew update` only needs to be done occasionally to update homebrew.
+After the initial install, to upgrade to the latest nightly build use `brew update && brew upgrade`. The `brew update` only needs to be done occasionally to update homebrew itself.
 
 # Installing from the Nightly Linux Package Repository
 
