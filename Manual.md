@@ -332,4 +332,5 @@ The following packages are considered the external interfaces of clasp and may b
 * Package `mp` for the implementation of multiprocessing
 * Package `sb-bsd-sockets` for the implementation of the bsd-socket-interface initially based on `sbcl`
 * Package `sequence` for the implementation of the sequence protocol
+* Package `clasp-debug` the the debugging protocol
 * All other packages, especially `core` with nicknames `si` (inherited from ecl), `sys` are considered internal and should not be used eternally
