@@ -324,7 +324,8 @@ Working directories can be accessed with `EXT:GETCWD`and `EXT:CHDIR`.
 `ext:rmdir` to delete a directory, `EXT:RMTREE` allows to remove a whole directory tree
 ## Other interfaces
 `ext:quit` to leave clasp
-## The following packages are considered the external interfaces of clasp and may be used from other programs, e.g. quicklisp systems:
+## External interfaces
+The following packages are considered the external interfaces of clasp and may be used from other programs, e.g. quicklisp systems:
 * Package `common-lisp` with nickname `cl`
 * Package `ext` for extensions outside of the standard
 * Package `clos` for the implementation of the Meta object protocol
