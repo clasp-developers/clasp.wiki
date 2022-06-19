@@ -330,7 +330,7 @@ The following packages are considered the external interfaces of clasp and may b
 * Package [ext for extensions outside of the standard](https://github.com/clasp-developers/clasp/wiki/package-ext)
 * Package [Clos for the implementation of the Meta object protocol](https://github.com/clasp-developers/clasp/wiki/Package-clos)
 * Package `mp` for the implementation of multiprocessing
-* Package `sb-bsd-sockets` for the implementation of the bsd-socket-interface initially based on `sbcl`
+* Package [Sb-Bsd-Sockets or the implementation of the bsd-socket-interface initially based on sbcl](https://github.com/clasp-developers/clasp/wiki/Sb-Bsd-Sockets)
 * Package [sequence for the implementation of the sequence protocol](https://github.com/clasp-developers/clasp/wiki/package-sequence)
 * Package [clasp-debug for the debugger protocol](https://github.com/clasp-developers/clasp/wiki/package-clasp-debug)
 * All other packages, especially `core` with nicknames `si` (inherited from ecl), `sys` are considered internal and should not be used externally
