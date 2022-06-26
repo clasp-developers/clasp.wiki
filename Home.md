@@ -19,7 +19,7 @@ Welcome to the clasp wiki!
 # Testing and Benchmarking
 
 - Clasp regression tests can be run with `ninja -C build test`
-- [ANSI Tests](https://github.com/clasp-developers/clasp/wiki/ANSI-Tests)
+- [ANSI Tests can be run with `ninja -C build ansi-test`](https://github.com/clasp-developers/clasp/wiki/ANSI-Tests)
 - [Benchmark Results](https://github.com/clasp-developers/clasp/wiki/Benchmark-Results)
 - [How to compile and run tests for most popular quicklisp systems](https://github.com/clasp-developers/clasp/wiki/Quicklisp-libraries-in-Clasp)
 - [cl-grid Results](https://github.com/clasp-developers/clasp/wiki/cl-grid-Results)
