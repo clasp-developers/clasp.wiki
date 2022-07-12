@@ -2,7 +2,7 @@ This page documents the steps needed to build and install Clasp using the source
 
 # Requirements
 
-The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-13 is required. If your system does not provide LLVM-13 via its package manager then you will need to build it first.
+The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-14 is required. If your system does not provide LLVM-14 via its package manager then you will need to build it first.
 
 ## Arch
 ```sh
@@ -11,7 +11,7 @@ pacman -S binutils boost clang gmp fmt libbsd libffi libunwind llvm ncurses ninj
 
 ## Debian/Ubuntu
 ```sh
-apt install -y binutils-gold clang-13 libclang-13-dev libfmt-dev libboost-dev libbsd-dev libclang-cpp13-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build sbcl zlib1g-dev pkg-config
+apt install -y binutils-gold clang-114 libclang-14-dev libfmt-dev libboost-dev libbsd-dev libclang-cpp14-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-14 ninja-build sbcl zlib1g-dev pkg-config
 ```
 
 ## Fedora
@@ -28,7 +28,7 @@ brew install boost gmp fmt libffi libunwind-headers llvm ninja pkg-config sbcl
 
 Start with a clean Clasp clone (https://github.com/clasp-developers/clasp) on the `main` branch. Then execute the following steps...
 
-1. Configure the system and create the build files with `./koga`
+1. Configure the system and create the build files with `./koga`. ArchLinux may require `./koga --broken-stdlib` due an outstanding issue with LLVM14's JSON implementation.
 2. Build the system with `ninja -C build`
 3. Install the system with `sudo ninja -C build install`
 
