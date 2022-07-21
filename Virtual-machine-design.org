@@ -14,3 +14,8 @@ Questions: Do we use the C/C++ call stack, our own stack(s)? How does this inter
 What else besides the code vector being bytecode instructions needs to differ from the normal llvm machine code representation of functions?
 
 ** The instructions themselves
+
+** Nonlocal exits
+In order to work with C++ unwinding, we'll probably need to emulate its unwinding tables. Here's what I've been imagining. Our VM interpreter function does `try { ...main loop over bytecodes... } catch (Unwind& uw) { [...] } catch (...) { [...] }` or so. The `[...]` blocks consult a secondary vector, the unwind tables. Like C++ unwind tables, these are basically intervals in the bytecode corresponding to dynamic environments. For example, the bytecodes corresponding to a `cl:block` would have one interval. The code in the `Unwind&` handler would check the unwind table, find that the instruction pointer is currently in that block, check if the exception corresponds to the current frame, bla bla bla. `unwind-protect` should work similarly but would need a presence in the generic handler as well.
+
+Our native unwinder should be easier to integrate with. We just use setjmp/longjmp and our dynamic environment objects similarly to how the interpreter or compiled code does. Clisp's dynamic environments also seem to be in terms of SJLJ, so the Clisp instructions might be sufficient.
