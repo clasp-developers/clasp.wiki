@@ -1,0 +1,14 @@
+* Design for a bytecode virtual machine for Clasp.
+
+We'll take the CLISP virtual machine as a starting point. Some differences we'd like/need to make:
+- Flat closures are probably a better representation than the linked closures used in CLISP.
+- Multiple-values will need to be handled carefully.
+- The non-local exit instructions for each special form in the VM should probably be unified to fit with the existing clasp runtime model for non-local exits.
+- All the combined instructions should be done away with for the first iteration of the bytecode virtual machine. At the very least the C++ bytecode compiler should not deal with compressing instructions.
+  + All the CALLN instructions can just be implemented as one CALL N function for now - the multiple entry points vector will get indexed to appropriately by the VM.
+
+** The VM
+Questions: Do we use the C/C++ call stack, our own stack(s)? How does this interact with GC and foreign calls or even calls into the normal native code compiled functions?
+
+** Representation of functions
+What else besides the code vector being bytecode instructions needs to differ from the normal llvm machine code representation of functions?
