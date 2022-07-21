@@ -12,3 +12,5 @@ Questions: Do we use the C/C++ call stack, our own stack(s)? How does this inter
 
 ** Representation of functions
 What else besides the code vector being bytecode instructions needs to differ from the normal llvm machine code representation of functions?
+
+** The instructions themselves
