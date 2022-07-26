@@ -30,10 +30,12 @@ where =foo= and =bar= are both byte coded.
 
 Then we'd have a stack layout right before calling FOO like:
 
+#+BEGIN_EXAMPLE
 <value of X>  <= from referencing X
 --------------  <= end of local variable storage area for BAR
 <value of X>  <= local variable storage area
 -------------- BAR base_sp <= begin local variable storage area for BAR
+#+END_EXAMPLE
 
 when calling FOO we get
 
