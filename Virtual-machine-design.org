@@ -13,7 +13,64 @@ Questions: Do we use the C/C++ call stack, our own stack(s)? How does this inter
 ** Representation of functions
 What else besides the code vector being bytecode instructions needs to differ from the normal llvm machine code representation of functions?
 
+** Stacks, frame layout
+We want to have one stack containing stack frames of Lisp byte function invocations. To make machine code => byte code calls and vice versa work, we can probably just have small trampoline wrappers to translate the call conventions at the boundary.
+
+Consider
+#+BEGIN_SRC lisp
+(defun bar (x)
+  (foo x)
+  3)
+
+(defun foo (x)
+  (print x))
+#+END_SRC
+
+where =foo= and =bar= are both byte coded.
+
+Then we'd have a stack layout right before calling FOO like:
+
+<value of X>  <= from referencing X
+--------------  <= end of local variable storage area for BAR
+<value of X>  <= local variable storage area
+-------------- BAR base_sp <= begin local variable storage area for BAR
+
+when calling FOO we get
+
+-------------- <= end of local variable storage area for FOO
+<value of X>  
+-------------- <= FOO base_sp <= begin local variable storage area for FOO
+--------------  <= end of local variable storage area
+<value of X>  <= local variable storage area
+-------------- BAR base_sp
+
+then when the call to =PRINT= happens we call a bytecoded trampoline which will call the native function =PRINT= with the right arguments/entry point. Perhaps a special bytecode for doing this trampolining could be used.
+
 ** The instructions themselves
+*** REF
+Local variables get stored at the base of the current stack frame at known offsets. These can be referenced with
+=(REF n)=
+where =n= is the offset from the stack frame base. This has the effect of pushing the value of that local variable onto the stack.
+*** CONST
+Literals get stored in the function template's literal table/vector as with native code. We reference this vector with
+=(CONST n)=
+where =n= is the offset in the literal vector. Function templates (a.k.a code parts of closures) are stored in these literal vectors.
+*** CLOSURE
+The closure is part of the closure function object, which will be made available to the virtual machine either via the stack or by special VM registers. We use flat closures, so the bytecode instruction
+=(CLOSURE n)=
+references the nth entry in the flat closure environment and pushes the value onto the stack.
+*** CALL
+=CALL n= calls the stack-top function passing the next =n= elements on the stack as arguments and initializes some of the local variable region in the created frame with these arguments. It also indirects to the right entry point using =n=. After the call returns, these stack arguments appear as if they have been consumed.
+
+The multiple values of the call are stored in the multiple values register.
+*** BIND
+=BIND n= takes the stack top values and shoves them into the local variable region. The =n= values are then popped. Having a =BIND= instruction allows us to not have to worry about doing location analysis to try to reference values on the stack by dead-reckoning everywhere or maintaining stack discipline. This is how we will implement =LET=.
+*** MAKE-CLOSURE
+=(MAKE-CLOSURE m n)=
+Takes the function template at index =n= in the literal vector of the function and creates a flat closure of =m= values with the =m= top values of the stack. The =m= values are then popped in the process.
+*** RETURN
+=(RETURN)=
+Kills the current stack frame and returns. If there are any stack top values, they get converted to multiple values and those are returned instead. If none, the multiple values register is kept as is. (XXX: is this scheme workable???)
 
 ** Nonlocal exits
 In order to work with C++ unwinding, we'll probably need to emulate its unwinding tables. Here's what I've been imagining. Our VM interpreter function does `try { ...main loop over bytecodes... } catch (Unwind& uw) { [...] } catch (...) { [...] }` or so. The `[...]` blocks consult a secondary vector, the unwind tables. Like C++ unwind tables, these are basically intervals in the bytecode corresponding to dynamic environments. For example, the bytecodes corresponding to a `cl:block` would have one interval. The code in the `Unwind&` handler would check the unwind table, find that the instruction pointer is currently in that block, check if the exception corresponds to the current frame, bla bla bla. `unwind-protect` should work similarly but would need a presence in the generic handler as well.
