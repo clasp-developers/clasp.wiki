@@ -76,9 +76,9 @@ calls the stack-top function passing the next =n= elements on the stack as argum
 
 The multiple values of the call are stored in the multiple values register.
 *** BIND
-=(BIND n)=
+=(BIND n m)=
 
-takes the stack top values and shoves them into the local variable region. The =n= values are then popped. Having a =BIND= instruction allows us to not have to worry about doing location analysis to try to reference values on the stack by dead-reckoning everywhere or maintaining stack discipline. This is how we will implement =LET=.
+takes the =n= stack top values and shoves them into the local variable region starting at index =m=. The =n= values are then popped. Having a =BIND= instruction allows us to not have to worry about doing location analysis to try to reference values on the stack by dead-reckoning everywhere or maintaining stack discipline. This is how we will implement =LET=.
 *** MAKE-CLOSURE
 =(MAKE-CLOSURE m n)=
 
@@ -107,9 +107,9 @@ compiles to
 #(5 #<FDEFN PRINT> #<FUNCTION (LAMBDA () :IN F)> #<FDEFN +>)
 
 ;; Bytecode for F
-(BIND 0)           ; Takes X which is stack top (from the previous CALL instruction) and initializes the 0th slot.
+(BIND 1 0)         ; Takes X which is stack top (from the previous CALL instruction) and initializes the 0th slot.
 (CONST 0)          ; Pushes 5 to stack top
-(BIND 1)           ; Takes 5 to stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
+(BIND 1 0)         ; Takes 5 to stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
 
 (REF 1)            ; Push Y to stack top
 (CONST 1)          ; Push #<FDEFN PRINT> to stack top
