@@ -109,6 +109,7 @@ Pops the top of the stack, checks if the value is non-NIL, then branches to =<th
 
 *** Additional instructions.
 The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
+
 =(NIL)=
 
 Pushes NIL to the stack top. We definitely want this one, as NIL is everywhere in Lisp.
