@@ -109,7 +109,7 @@ compiles to
 ;; Bytecode for F
 (BIND 1 0)         ; Takes X which is stack top (from the previous CALL instruction) and initializes the 0th slot.
 (CONST 0)          ; Pushes 5 to stack top
-(BIND 1 0)         ; Takes 5 to stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
+(BIND 1 1)         ; Takes 5 to stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
 
 (REF 1)            ; Push Y to stack top
 (CONST 1)          ; Push #<FDEFN PRINT> to stack top
