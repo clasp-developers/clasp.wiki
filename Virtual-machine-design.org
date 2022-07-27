@@ -109,8 +109,11 @@ Pops the top of the stack, checks if the value is non-NIL, then branches to =<th
 
 *** NLX instructions
 =(BLOCK-OPEN <label>)=
-=(BLOCK-CLOSE)
+
+=(BLOCK-CLOSE)=
+
 =(TAGBODY-OPEN <n-labels> <label>*)=
+
 =(TABBODY-CLOSE)=
 
 *** Additional instructions.
