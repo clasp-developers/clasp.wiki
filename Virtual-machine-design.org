@@ -107,6 +107,12 @@ Kills the current stack frame and returns. If there are any stack top values, th
 
 Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= if so.
 
+*** NLX instructions
+=(BLOCK-OPEN <label>)=
+=(BLOCK-CLOSE)
+=(TAGBODY-OPEN <n-labels> <label>*)=
+=(TABBODY-CLOSE)=
+
 *** Additional instructions.
 The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
 
