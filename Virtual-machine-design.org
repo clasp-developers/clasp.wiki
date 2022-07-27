@@ -107,6 +107,23 @@ Kills the current stack frame and returns. If there are any stack top values, th
 
 Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= if so.
 
+*** Additional instructions.
+The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
+=(NIL)=
+
+Pushes NIL to the stack top. We definitely want this one, as NIL is everywhere in Lisp.
+
+=(EQ)=
+Pops the top two stack values and compares them for EQness, pushing the result on the stack.
+
+Not as important:
+
+=(ZERO)=?
+=(T)=? (probably not as useful)
+
+=(CAR)=?
+=(CDR)=?
+
 *** Misc notes
 One additional rationale for this design (especially for BIND) is that we avoid having to compute too much info about where values are on the stack ahead of time so straight line compilation can be done. CLISP likes to keep track of where is what on the stack to potentially reduce loads and stores, but that also makes stack balancing for conditionals necessary, which is sort of a pain to do for straight line compilation, so we try to avoid that.
 
