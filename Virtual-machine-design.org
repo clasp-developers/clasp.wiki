@@ -91,7 +91,7 @@ takes the =n= stack top values and shoves them into the local variable region st
 *** MAKE-CLOSURE
 =(MAKE-CLOSURE m n)=
 
-Takes the function template at index =n= in the literal vector of the function and creates a flat closure of =m= values with the =m= top values of the stack. This closure object is then pushed onto the top of the stack. The =m= values are then popped in the process.
+Takes the function template at index =n= in the literal table of the code object and creates a flat closure of =m= values with the =m= top values of the stack. This closure object is then pushed onto the top of the stack. The =m= values are then popped in the process.
 *** RETURN
 =(RETURN)=
 
@@ -149,3 +149,49 @@ compiles to
 In order to work with C++ unwinding, we'll probably need to emulate its unwinding tables. Here's what I've been imagining. Our VM interpreter function does `try { ...main loop over bytecodes... } catch (Unwind& uw) { [...] } catch (...) { [...] }` or so. The `[...]` blocks consult a secondary vector, the unwind tables. Like C++ unwind tables, these are basically intervals in the bytecode corresponding to dynamic environments. For example, the bytecodes corresponding to a `cl:block` would have one interval. The code in the `Unwind&` handler would check the unwind table, find that the instruction pointer is currently in that block, check if the exception corresponds to the current frame, bla bla bla. `unwind-protect` should work similarly but would need a presence in the generic handler as well.
 
 Our native unwinder should be easier to integrate with. We just use setjmp/longjmp and our dynamic environment objects similarly to how the interpreter or compiled code does. Clisp's dynamic environments also seem to be in terms of SJLJ, so the Clisp instructions might be sufficient.
+
+** VM struct definitions
+#+BEGIN_SRC C
+struct vm {
+  // Values register for storing multiple values across calls.
+  T_mv values;
+  // The stack.
+  T_O stack[STACK_SIZE];
+  // The current top of the stack pointer.
+  T_O* stack_top;
+  // The frame pointer for the current bytecode function frame.
+  T_O* frame_pointer;
+  // The current bytecode module object.
+  bytecode_module_object module;
+  // The current bytecode function object.
+  bytecode_closure_object closure;
+  // The current program counter inside the current code object.
+  unsigned int pc;
+}
+
+// XXX: Do we want to have function templates be a separate slot/get indexed separately?
+// (This might help keep the literals vector smaller for indexing in the byte code.)
+// What else might the module object have besides just the literals?
+struct bytecode_module {
+  // The literals table/vector. Variable length array. Function templates also get put here.
+  T_O literals[];
+}
+
+struct bytecode_closure {
+  bytecode_function *template;
+  // The closure environment.
+  Closure_O env[];
+}
+
+// The template for a bytecode closure
+struct bytecode_function {
+  // This function's containing module.
+  bytecode_module *module;
+  // Number of required args.
+  unsigned int required;
+  // Number of optional args.
+  unsigned int optional;
+  // Bytes.
+  unsigned int bytes[];
+}
+#+END_SRC
