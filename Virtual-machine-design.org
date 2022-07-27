@@ -88,6 +88,12 @@ For =CALL-RECEIVE-FIXED=, the =m= return values of the call are each pushed on t
 =(BIND n m)=
 
 takes the =n= stack top values and shoves them into the local variable region starting at index =m=. The =n= values are then popped. Having a =BIND= instruction allows us to not have to worry about doing location analysis to try to reference values on the stack by dead-reckoning everywhere or maintaining stack discipline. This is how we will implement =LET=.
+
+*** SET
+=(SET n)=
+
+pops the stack top and sets the frame pointer (local variable region) slot at offset =m= to that value.
+
 *** MAKE-CLOSURE
 =(MAKE-CLOSURE m n)=
 
@@ -121,8 +127,9 @@ compiles to
 
 ;; Bytecode for F
                    ; X should already be in the 0th stack slot.
+                   ; F understands that it has 1 non-argument local, so the stack pointer makes room for it.
 (CONST 0)          ; Pushes 5 to stack top
-(BIND 1 1)         ; Takes 5 to stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
+(BIND 1 1)         ; Pops 5 off stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
 
 (REF 1)            ; Push Y to stack top
 (CONST 1)          ; Push #<FDEFN PRINT> to stack top
