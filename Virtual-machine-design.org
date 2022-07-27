@@ -72,7 +72,7 @@ references the nth entry in the flat closure environment and pushes the value on
 *** CALL
 =(CALL n)=
 
-=(CALL-RECEIVE-1 n)=
+=(CALL-RECEIVE-ONE n)=
 
 =(CALL-RECEIVE-FIXED n m)=
 
