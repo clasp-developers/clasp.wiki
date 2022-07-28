@@ -94,6 +94,19 @@ takes the =n= stack top values and shoves them into the local variable region st
 
 pops the stack top and sets the frame pointer (local variable region) slot at offset =m= to that value.
 
+*** MAKE-CELL
+=(MAKE-CELL)=
+
+Creates a value cell and puts it on the stack. We can use =cons= for this, but it would be cool to have a more compact representation.
+
+*** CELL-REF
+=(CELL-REF)=
+Pops the value cell on the stack top and pushes the value inside the cell onto the stack.
+
+*** CELL-SET
+=(CELL-SET)=
+Pops the value off the stack top and puts it in the value cell on the new stack top, popping that value cell as well.
+
 *** MAKE-CLOSURE
 =(MAKE-CLOSURE m n)=
 
@@ -110,12 +123,45 @@ Pops the top of the stack, checks if the value is non-NIL, then branches to =<th
 *** NLX instructions
 =(BLOCK-OPEN <label>)=
 
+Creates a block tag and puts it on the stack (so that other instructions in the bytecode evaluator can access it). The block tag has the frame pointer and the return PC specified in <label>.  This puts it in the dynamic environment, to leverage the ordinary stack unwinding machinery. We heap allocate the block tag object so that it will always be valid in e.g. a closure, for simplicity. (Note here that CLISP stack allocates the block tag object in addition to putting it in the SP stack relying on special instructions to indirectly access the tag through closure nesting. We just use flat closures instead.)
+
 =(BLOCK-CLOSE)=
 
+Pops the block tag off the stack top, marking it as invalid.
+
+=(RETURN-FROM)=
+
+Pops the block tag off the stack top, unwinding the stack up to the frame pointer contained in the tag, and jumping to the bytecode return PC.
+
 =(TAGBODY-OPEN <n-labels> <label>*)=
+<TODO>
 
 =(TABBODY-CLOSE)=
+<TODO>
 
+=(GO)=
+<TODO>
+
+We can punt =catch=, =throw=, (maybe =unwind-protect=)? as usual, but having specialized instructions for them could help, as in CLISP. We'd need to worry about crossing cross machine code and bytecode tags for these instructions though, unlike for the lexical ones.
+
+*** Dynamic variable instructions
+Dynamic variables are common in Lisp, so it's worth having these instructions to deal with them:
+
+=(SPECIAL-BIND <n>)=
+
+Special binds the symbol at literal offset =<n>= to the top of the stack, popping that value, putting the binding frame on the current stack.
+
+=(UNBIND)=
+
+Unbinds the symbol value contained in the binding frame at the top of the stack (popping it).
+
+=(SYMBOL-VALUE <n>)=
+
+Gets the symbol value of the symbol at literal offset =<n>=.
+
+=(SYMBOL-VALUE-SET <n>)=
+
+Sets the symbol value of the symbol at literal offset =<n>= to the value at the top of the stack, popping it.
 *** Additional instructions.
 The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
 
