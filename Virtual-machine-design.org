@@ -123,24 +123,27 @@ Pops the top of the stack, checks if the value is non-NIL, then branches to =<th
 *** NLX instructions
 =(BLOCK-OPEN <label>)=
 
-Creates a block tag and puts it on the stack (so that other instructions in the bytecode evaluator can access it). The block tag has the frame pointer and the return PC specified in <label>.  This puts it in the dynamic environment, to leverage the ordinary stack unwinding machinery. We heap allocate the block tag object so that it will always be valid in e.g. a closure, for simplicity. (Note here that CLISP stack allocates the block tag object in addition to putting it in the SP stack relying on special instructions to indirectly access the tag through closure nesting. We just use flat closures instead.)
+Create a block dynamic environment. Push it to the stack, and also to the dynamic environment stack (which is in Clasp's general runtime, not the VM). If returned to, execution proceeds from the PC specified in <label>, with the dynamic environment stack popped to where it was upon initial execution of the =block-open=. We heap allocate the block tag object so that it will always be valid in e.g. a closure, for simplicity. (Note here that CLISP stack allocates the block tag object in addition to putting it in the SP stack relying on special instructions to indirectly access the tag through closure nesting. We just use flat closures instead.)
 
 =(BLOCK-CLOSE)=
 
-Pops the block tag off the stack top, marking it as invalid.
+Pop a block dynamic environment from the dynamic environment stack (not the VM stack), marking it as invalid.
 
 =(RETURN-FROM)=
 
-Pops the block tag off the stack top, unwinding the stack up to the frame pointer contained in the tag, and jumping to the bytecode return PC.
+Pop a block dynamic environment off the stack top, unwind up to that dynamic environment's frame, and jump to the bytecode return PC.
 
 =(TAGBODY-OPEN <n-labels> <label>*)=
-<TODO>
+
+Create (on the heap) a tagbody dynamic environment. Push it to the stack, and also to the dynamic environment stack. If returned to (via =GO=, below), execution proceeds from the PC specified by the <n>th tagbody label, where <n> is that specified in =GO=.
 
 =(TABBODY-CLOSE)=
-<TODO>
 
-=(GO)=
-<TODO>
+Pop a block dynamic environment from the dynamic environment stack (not the VM stack), marking it as invalid.
+
+=(GO <n>)=
+
+Pop a tagbody dynamic environment off the stack top, unwind up to that dynamic environment's frame, and jump to the <n>th label specified in the =TAGBODY-OPEN=.
 
 We can punt =catch=, =throw=, (maybe =unwind-protect=)? as usual, but having specialized instructions for them could help, as in CLISP. We'd need to worry about crossing cross machine code and bytecode tags for these instructions though, unlike for the lexical ones.
 
