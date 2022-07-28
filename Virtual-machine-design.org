@@ -152,7 +152,7 @@ Dynamic variables are common in Lisp, so it's worth having these instructions to
 
 =(SPECIAL-BIND <n>)=
 
-Special binds the symbol at literal offset =<n>= to the top of the stack, popping that value, putting the binding frame on the current stack.
+Special binds the symbol at literal offset =<n>= to the value at the top of the stack. The value gets popped, and the  resulting binding frame is put onto the stack.
 
 =(UNBIND)=
 
