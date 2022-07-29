@@ -115,6 +115,12 @@ Takes the function template at index =n= in the literal table of the code object
 =(RETURN)=
 
 Kills the current stack frame and returns. If there are any stack top values, they get converted to multiple values and those are returned instead. If none, the multiple values register is kept as is. (XXX: is this scheme workable???)
+
+*** JUMP
+=(JUMP <then-label>)=
+
+Jump to =<then-label>=.
+
 *** JUMP-IF
 =(JUMP-IF <then-label>)=
 
