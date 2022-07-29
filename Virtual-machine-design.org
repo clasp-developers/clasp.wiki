@@ -208,7 +208,7 @@ n-arg-entry-point:
 (JUMP-IF-ARG-COUNT> 3 error)             ; Die if the vm arg count register is less than max supplied.
 (JUMP-IF-ARG-COUNT< 2 error)             ; Die if the vm arg count register is less than required.
 
-(JUMP-IF-ARG-COUNT> 1 3-arg-entry-point) ; Go to the main entry point where all arguments have been supplied.
+(JUMP-IF-ARG-COUNT> 2 3-arg-entry-point) ; Go to the main entry point where all arguments have been supplied.
 2-arg-entry-point:                    ; Compute Y
 (REF 0)                               ; X
 (REF 1)                               ; G
