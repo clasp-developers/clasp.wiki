@@ -271,7 +271,7 @@ struct bytecode_module {
 
 struct bytecode_closure {
   bytecode_function *template;
-  // The closure environment.
+  // The actual closure environment.
   Closure_O env[];
 }
 
@@ -283,6 +283,8 @@ struct bytecode_function {
   unsigned int required;
   // Number of optional args.
   unsigned int optional;
+  // Number of closure values in the environment
+  unsigned int environment_size;
   // Entry point into the bytes vector in the containing module.
   unsigned int entry_pc;
 }
