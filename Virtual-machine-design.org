@@ -215,6 +215,8 @@ n-arg-entry-point:
 (BIND 1 3)                            ; BIND Z                            
 (REF 3)                               ; Z
 (REF 3)                               ; Z
+(CONST 1)                             ; #<FDEFN +>
+(CALL 2)
 3-arg-entry-point:                    ; Main entry point: X G Y are at stack slots 0 1 2 at this point 
 (REF 0)                               ; X
 (REF 1)                               ; G
