@@ -257,7 +257,9 @@ struct vm {
 // (This might help keep the literals vector smaller for indexing in the byte code.)
 // What else might the module object have besides just the literals?
 struct bytecode_module {
-  // The literals table/vector. Variable length array. Function templates also get put here.
+  // The bytecode bytes in this module.
+  unsigned int bytes[];
+  // The literals table/vector. Variable length array. Function templates also get put here, perhaps as the initial segment.
   T_O literals[];
 }
 
@@ -275,7 +277,7 @@ struct bytecode_function {
   unsigned int required;
   // Number of optional args.
   unsigned int optional;
-  // Bytes.
-  unsigned int bytes[];
+  // Entry point into the bytes vector in the containing module.
+  unsigned int entry_pc;
 }
 #+END_SRC
