@@ -177,7 +177,9 @@ Sets the symbol value of the symbol at literal offset =<n>= to the value at the 
 This instruction when interpreted signals an invalid argument count error. (TODO: design a compact way of getting the invalid arg count and the actual number of counts supplied to give a nice error message here.)
 
 =(JUMP-IF-ARG-COUNT> <n> <label>)=
+
 =(JUMP-IF-ARG-COUNT< <n> <label>)=
+
 =(JUMP-IF-ARG-COUNT/= <n> <label>)=
 
 Jump to <label> according to the comparison between =<n>= and the vm arg count register.
