@@ -90,7 +90,7 @@ For =CALL-RECEIVE-FIXED=, the =m= return values of the call are each pushed on t
 takes the =n= stack top values and shoves them into the local variable region starting at index =m=. The =n= values are then popped. Having a =BIND= instruction allows us to not have to worry about doing location analysis to try to reference values on the stack by dead-reckoning everywhere or maintaining stack discipline. This is how we will implement =LET=.
 
 *** SET
-=(SET n)=
+=(SET m)=
 
 pops the stack top and sets the frame pointer (local variable region) slot at offset =m= to that value.
 
@@ -108,9 +108,9 @@ Pops the value cell on the stack top and pushes the value inside the cell onto t
 Pops the value off the stack top and puts it in the value cell on the new stack top, popping that value cell as well.
 
 *** MAKE-CLOSURE
-=(MAKE-CLOSURE m n)=
+=(MAKE-CLOSURE n)=
 
-Takes the function template at index =n= in the literal table of the code object and creates a flat closure of =m= values with the =m= top values of the stack. This closure object is then pushed onto the top of the stack. The =m= values are then popped in the process.
+Takes the function template at index =n= in the literal table of the code object and creates a flat closure with the =m= top values of the stack, where =m= is a property of the template. This closure object is then pushed onto the top of the stack. The =m= values are then popped in the process.
 *** RETURN
 =(RETURN)=
 
