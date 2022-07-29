@@ -280,9 +280,14 @@ struct bytecode_function {
   // This function's containing module.
   bytecode_module *module;
   // Number of required args.
-  unsigned int required;
+  unsigned short required;
   // Number of optional args.
-  unsigned int optional;
+  unsigned short optional;
+  // Packed flags for:
+  //  1. If lambda list has &REST
+  //  2. If lambda list has &KEY
+  //  3. If lambda list has &ALLOW-OTHER-KEYS
+  unsigned byte flags;
   // Number of closure values in the environment
   unsigned int environment_size;
   // Entry point into the bytes vector in the containing module.
