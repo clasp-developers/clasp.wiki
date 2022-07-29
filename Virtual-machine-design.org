@@ -176,7 +176,11 @@ Sets the symbol value of the symbol at literal offset =<n>= to the value at the 
 
 This instruction when interpreted signals an invalid argument count error. (TODO: design a compact way of getting the invalid arg count and the actual number of counts supplied to give a nice error message here.)
 
-e
+=(JUMP-IF-ARG-COUNT> <n> <label>)=
+=(JUMP-IF-ARG-COUNT< <n> <label>)=
+=(JUMP-IF-ARG-COUNT/= <n> <label>)=
+
+Jump to <label> according to the comparison between =<n>= and the vm arg count register.
 
 
 Examples:
@@ -199,10 +203,10 @@ Examples:
                           ; that's how it initialized the base pointer to the start of the arg region.
                           ; y might be in the 1st stack slot.
 n-arg-entry-point:
-(JUMP-IF-N-ARGS> 3 error)             ; Die if the vm n-args register is less than max supplied.
-(JUMP-IF-N-ARGS< 2 error)             ; Die if the vm n-args register is less than required.
+(JUMP-IF-ARG-COUNT> 3 error)             ; Die if the vm arg count register is less than max supplied.
+(JUMP-IF-ARG-COUNT< 2 error)             ; Die if the vm arg count register is less than required.
 
-(JUMP-IF-N-ARGS> 1 3-arg-entry-point) ; Go to the main entry point where all arguments have been supplied.
+(JUMP-IF-ARG-COUNT> 1 3-arg-entry-point) ; Go to the main entry point where all arguments have been supplied.
 2-arg-entry-point:                    ; Compute Y
 (REF 0)                               ; X
 (REF 1)                               ; G
