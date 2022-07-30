@@ -188,7 +188,8 @@ Jump to =<label>= according to the comparison between =<n>= and the vm arg count
 
 =(LIST <n>)=
 
-Takes the top <n> stack values and puts them in a list. This is used to implement =&rest= args.
+Takes the top =n= stack values and puts them in a list. This is used to implement =&rest= args.
+
 
 Examples:
 
