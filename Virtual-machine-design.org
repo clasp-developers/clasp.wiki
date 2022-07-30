@@ -298,7 +298,7 @@ compiles to
 
 (REF 0)            ; Push X to stack top
 (REF 1)            ; Push Y to stack top
-(MAKE-CLOSURE 2 2) ; Takes the top 2 values on the stack,
+(MAKE-CLOSURE 2)   ; Takes the top 2 values on the stack,
                    ; creates a closure environment and packages it up with the function template.
                    ; Pushes this object to stack top.
 
