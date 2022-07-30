@@ -186,9 +186,9 @@ This instruction when interpreted signals an invalid argument count error. (TODO
 
 Jump to =<label>= according to the comparison between =<n>= and the vm arg count register.
 
-=(LIST <n>)=
+=(&REST <non-rest-arg-count>)=
 
-Takes the top =n= stack values and puts them in a list. This is used to implement =&rest= args.
+Takes the top =arg-count - non-rest-arg-count= stack values and puts them in a list. This is used to implement =&rest= args.
 
 
 Examples:
@@ -361,8 +361,8 @@ struct bytecode_function {
   unsigned byte flags;
   // Number of closure values in the environment
   unsigned int environment_size;
-  // Entry point into the bytes vector in the containing module.
-  // This is an offset instead of an interior pointer to make dumping/loading/GC considerations easier.
-  unsigned int entry_pc;
+  // Entry points into the bytes vector in the containing module.
+  // These are offsets instead of an interior pointers to make dumping/loading/GC considerations easier.
+  unsigned int entry_pcs[N_ENTRY_POINTS];
 }
 #+END_SRC
