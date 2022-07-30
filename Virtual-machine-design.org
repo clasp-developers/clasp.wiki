@@ -190,7 +190,7 @@ Jump to =<label>= according to the comparison between =<n>= and the vm arg count
 
 Pops the top =arg-count - required+optional-arg-count= stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
 
-=(&KEYS)=
+=(SUPPLIED-&KEYS)=
 
 If there is a =rest-slot= in this function, grovel over the =&rest= list in that stack slot to destructure the arguments and fill in the stack slots for the supplied keys. If there is no =rest-slot=, pop the top =arg-count - required+optional-arg-count= stack values and process these values instead. Fill in the unsupplied stack slot values with #<unbound marker>, so that defaulting code can check for this.
 
