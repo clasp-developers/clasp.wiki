@@ -89,6 +89,8 @@ For =CALL-RECEIVE-FIXED=, the =m= return values of the call are each pushed on t
 
 takes the =n= stack top values and shoves them into the local variable region starting at index =m=. The =n= values are then popped. Having a =BIND= instruction allows us to not have to worry about doing location analysis to try to reference values on the stack by dead-reckoning everywhere or maintaining stack discipline. This is how we will implement =LET=.
 
+This instruction also needs to ensure that the stack pointer is above =base-pointer + m + n= at this point in time (we do this for argument defaulting).
+
 *** SET
 =(SET m)=
 
