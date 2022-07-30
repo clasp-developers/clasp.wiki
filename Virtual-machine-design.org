@@ -333,8 +333,8 @@ struct vm {
   bytecode_closure_object *closure;
   // The current literals in the running module.
   T_O literals*;
-  // The current program counter (a pointer) into the bytevector in the currently running module.
-  unsigned int pc;
+  // The current program counter (an interior pointer) into the bytevector in the currently running module.
+  unsigned char *pc;
 }
 
 // XXX: Do we want to have function templates be a separate slot/get indexed separately?
@@ -342,7 +342,7 @@ struct vm {
 // What else might the module object have besides just the literals?
 struct bytecode_module {
   // The bytecode bytes in this module.
-  unsigned int bytes*;
+  unsigned char *bytes; // This should probably be an actual Lisp object, like a (SIMPLE-ARRAY (UNSIGNED-BYTE 8))
   // The literals table/vector. Variable length array. Function templates also get put here, perhaps as the initial segment.
   T_O literals[];
 }
