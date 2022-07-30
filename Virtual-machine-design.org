@@ -251,7 +251,7 @@ Pushes NIL to the stack top. We definitely want this one, as NIL is everywhere i
 
 =(JUMP-EQ <label>)=
 
-Pops the top two stack values and compares them for EQness. Jumps to =<label>= if they are indeed EQ.
+Pops the top two stack values and compares them for EQness. Jumps to =<label>= if they are indeed EQ. We probably want this because EQ is so ubiquitous. (Like in &KEY processing for example).
 
 Not as important:
 
