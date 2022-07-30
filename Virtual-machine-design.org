@@ -192,11 +192,11 @@ Pops the top =arg-count - required+optional-arg-count= stack values and puts the
 
 =(SUPPLIED-&KEYS)=
 
-If there is a =rest-slot= in this function, grovel over the =&rest= list in that stack slot to destructure the arguments and fill in the stack slots for the supplied keys. If there is no =rest-slot=, pop the top =arg-count - required+optional-arg-count= stack values and process these values instead. Fill in the unsupplied stack slot values with #<unbound marker>, so that defaulting code can check for this.
+If there is a =rest-slot= in this function, grovel over the =&rest= list in that stack slot to destructure the arguments and fill in the stack slots for the supplied keys. If there is no =rest-slot=, pop the top =arg-count - required+optional-arg-count= stack values and process these values instead. Fill in the unsupplied stack slot values with =#<unbound marker>=, so that defaulting code can check for this.
 
 =(JUMP-IF-SUPPLIED <n> <label>)=
 
-Jump to =<label>= if the =n=th frame slot is not the unbound marker.
+Jump to =<label>= if the nth frame slot is not the unbound marker.
 
 Examples:
 
