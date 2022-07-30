@@ -249,9 +249,9 @@ The following are additional instructions to shorten/speed up the bytecode, in d
 
 Pushes NIL to the stack top. We definitely want this one, as NIL is everywhere in Lisp.
 
-=(EQ)=
+=(JUMP-EQ <label>)=
 
-Pops the top two stack values and compares them for EQness, pushing the result on the stack.
+Pops the top two stack values and compares them for EQness. Jumps to =<label>= if they are indeed EQ.
 
 Not as important:
 
