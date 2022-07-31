@@ -143,9 +143,9 @@ Pop a block dynamic environment off the stack top, unwind up to that dynamic env
 
 =(TAGBODY-OPEN <n-labels> <label>*)=
 
-Create (on the heap) a tagbody dynamic environment. Push it to the stack, and also to the dynamic environment stack. If returned to (via =GO=, below), execution proceeds from the PC specified by the <n>th tagbody label, where <n> is that specified in =GO=.
+Create (on the heap) a tagbody dynamic environment. Push it to the stack, and also to the dynamic environment stack. If returned to (via =GO=, below), execution proceeds from the PC specified by the =n= th tagbody label, where =n= is specified in =GO=.
 
-=(TABBODY-CLOSE)=
+=(TAGBODY-CLOSE)=
 
 Pop a block dynamic environment from the dynamic environment stack (not the VM stack), marking it as invalid.
 
