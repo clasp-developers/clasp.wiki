@@ -357,6 +357,8 @@ struct bytecode_closure {
 struct bytecode_function {
   // This function's containing module.
   bytecode_module *module;
+  // The frame size this function needs for local variables.
+  unsigned short local_count;
   // Number of required args.
   unsigned short required;
   // Number of optional args.
