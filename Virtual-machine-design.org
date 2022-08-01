@@ -205,7 +205,7 @@ Gets the symbol value of the symbol at literal offset =<n>=.
 
 =(SYMBOL-VALUE-SET <n>)=
 
-Sets the symbol value of the symbol at literal offset =<n>= to the value at the top of the stack. The top of the stack is NOT popped. This is to facilitate translation of =SETQ= on specials.
+Sets the symbol value of the symbol at literal offset =<n>= to the value at the top of the stack, popping it.
 *** Lambda list processing instructions
 =(INVALID-ARG-COUNT)=
 
