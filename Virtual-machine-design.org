@@ -150,7 +150,7 @@ Pop a block dynamic environment from the dynamic environment stack
 The advantage of this proposal is that the bytecode becomes
 significantly smaller on two axes. There is no longer an indirect
 index needed in =GO= to be specified nor the additional length argument
-in =TAGBODY-OPEN= We've now deduplicated the instructions for NLX so
+in =TAGBODY-OPEN=. We've now deduplicated the instructions for NLX so
 that there are more bytecodes available.
 
 It should also be faster on the VM side - previously we'd need to grab
