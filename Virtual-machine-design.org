@@ -129,6 +129,40 @@ Jump to =<then-label>=.
 Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= if so.
 
 *** NLX instructions
+= ENTRY =
+
+Creates a dynamic environment (which captures the state of the current
+stack and frame pointers). Push it to the stack, and also to the
+dynamic environment stack.
+
+= EXIT <label> =
+
+Pop a dynamic environment off the stack top, unwind up to that dynamic
+environment's frame, and do a relative PC-jump to <label> (which will
+be in the same module).
+
+= ENTRY-CLOSE =
+
+Pop a block dynamic environment from the dynamic environment stack
+(not the VM stack), marking it as invalid.
+
+=====================================================================
+
+The advantage of this proposal is that the bytecode becomes
+significantly smaller on two axes. There is no longer an indirect
+index needed in GO to be specified nor the additional length argument
+in TAGBODY-OPEN We've now deduplicated the instructions for NLX so
+that there are more bytecodes available.
+
+It should also be faster on the VM side - previously we'd need to grab
+the IP to go to from the dynamic environment, potentially doing an
+indirect index to get it. The offset would be also relative to the
+block-open or tagbody-open, so the target would need to be calculated
+off of that - now we just do a pc-relative jump (fast!) in the VM
+directly from the bytecode being interpreted.
+
+*** Obsolete NLX instructions
+
 =(BLOCK-OPEN <label>)=
 
 Create a block dynamic environment. Push it to the stack, and also to the dynamic environment stack (which is in Clasp's general runtime, not the VM). If returned to, execution proceeds from the PC specified in <label>, with the dynamic environment stack popped to where it was upon initial execution of the =block-open=. We heap allocate the block tag object so that it will always be valid in e.g. a closure, for simplicity. (Note here that CLISP stack allocates the block tag object in addition to putting it in the SP stack relying on special instructions to indirectly access the tag through closure nesting. We just use flat closures instead.)
