@@ -138,7 +138,7 @@ dynamic environment stack.
 =EXIT <label>=
 
 Pop a dynamic environment off the stack top, unwind up to that dynamic
-environment's frame, and do a relative PC-jump to <label> (which will
+environment's frame, and do a relative PC-jump to =<label>= (which will
 be in the same module).
 
 =ENTRY-CLOSE=
@@ -149,14 +149,14 @@ Pop a block dynamic environment from the dynamic environment stack
 **** Rationale
 The advantage of this proposal is that the bytecode becomes
 significantly smaller on two axes. There is no longer an indirect
-index needed in GO to be specified nor the additional length argument
-in TAGBODY-OPEN We've now deduplicated the instructions for NLX so
+index needed in =GO= to be specified nor the additional length argument
+in =TAGBODY-OPEN= We've now deduplicated the instructions for NLX so
 that there are more bytecodes available.
 
 It should also be faster on the VM side - previously we'd need to grab
 the IP to go to from the dynamic environment, potentially doing an
 indirect index to get it. The offset would be also relative to the
-block-open or tagbody-open, so the target would need to be calculated
+=BLOCK-OPEN= or =TAGBODY-OPEN=, so the target would need to be calculated
 off of that - now we just do a pc-relative jump (fast!) in the VM
 directly from the bytecode being interpreted.
 
