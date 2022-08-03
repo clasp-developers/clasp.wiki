@@ -414,3 +414,27 @@ struct bytecode_function {
   unsigned int entry_pcs[N_ENTRY_POINTS];
 }
 #+END_SRC
+
+** Creating bytecode-closures
+
+Here's how one creates a bytecode-closure
+#+BEGIN_SRC 
+(defparameter fdesc (core:function-description/make :function-name 'foo))  ; Describes the function for backtraces
+(defparameter bmodule (core:bytecode-module/make))   ; stores the bytecode vector and the literals
+(defparameter gbep (core:global-bytecode-entry-point/make fdesc ; function-description
+                                                          bmodule ; bytecode-module
+                                                          0  ; localsFrameSize
+                                                          0  ; required
+                                                          0  ; optional
+                                                          0  ; restSlot
+                                                          0  ; keyStart
+                                                          nil ; keyConsts
+                                                          0   ; flags
+                                                          0   ; environmentSize
+                                                          '(0 0 0 0 0 0 0)))    ; entryPoint bytecode indices into bm bytecode vector
+(defparameter bc (core:bytecode-closure/make gbep ; global-bytecode-entry-point
+                                             5))  ; closed-over-slots
+
+(funcall bc) ; call the bytecode closure
+
+#+END_SRC
