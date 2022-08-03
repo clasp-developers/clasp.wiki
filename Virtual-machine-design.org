@@ -432,9 +432,13 @@ Here's how one creates a bytecode-closure
                                                           0   ; flags
                                                           0   ; environmentSize
                                                           '(0 0 0 0 0 0 0)))    ; entryPoint bytecode indices into bm bytecode vector
+                                                                                ; order is general, arg0, arg1, ... arg5
+                                                                                ; You need a different index for each entry point.
 (defparameter bc (core:bytecode-closure/make gbep ; global-bytecode-entry-point
                                              5))  ; closed-over-slots
 
-(funcall bc) ; call the bytecode closure
+(defparameter bv (core:bytecode-module/bytecode))
+(vector-push-extend 0 bv)   ; add bytecode to the bytecode-module/bytecode vector
+(funcall bc) ; call the bytecode closure arg0 entry point.
 
 #+END_SRC
