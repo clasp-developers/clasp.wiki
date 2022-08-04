@@ -461,3 +461,14 @@ Methods for accessing entry-point info (like bytecode_function)
   
 
 #+END_SRC
+
+#+BEGIN_SRC
+CL_DEFMETHOD Fixnum Pointer_O::peekByte() const {
+  unsigned char byte = *(unsigned char*)this->ptr();
+  return byte;
+};
+
+CL_DEFMETHOD void Pointer_O::inPlaceIncrement(Fixnum offset) {
+  this->m_raw_data = (void*)((unsigned char*)this->m_raw_data + offset);
+};
+#+END_SRC
