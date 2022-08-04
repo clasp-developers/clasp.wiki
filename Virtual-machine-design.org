@@ -437,8 +437,27 @@ Here's how one creates a bytecode-closure
 (defparameter bc (core:bytecode-closure/make gbep ; global-bytecode-entry-point
                                              5))  ; closed-over-slots
 
-(defparameter bv (core:bytecode-module/bytecode))
+(defparameter bv (core:bytecode-module/bytecode bmodule))
 (vector-push-extend 0 bv)   ; add bytecode to the bytecode-module/bytecode vector
 (funcall bc) ; call the bytecode closure arg0 entry point.
+
+(defun core:bytecode-call (pc-pointer closure args)
+   ... ; write bytecode interpreter
+)
+(defparameter ep (core:function/entry-point bc))
+
+Methods for accessing entry-point info (like bytecode_function)
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/ENTRY-PCS  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/ENVIRONMENT-SIZE  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/FLAGS  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/GLOBAL-ENTRY-POINT-CODE  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/KEY-CONSTS  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/KEY-START  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/LOCALS-FRAME-SIZE  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/MAKE  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/OPTIONAL  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/REQUIRED  Function
+;; CORE:GLOBAL-BYTECODE-ENTRY-POINT/REST-SLOT  Function
+  
 
 #+END_SRC
