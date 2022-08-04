@@ -225,7 +225,7 @@ This instruction when interpreted signals an invalid argument count error. (TODO
 
 Jump to =<label>= according to the comparison between =<n>= and the vm arg count register.
 
-=(LISTIFY-REST n)=
+=(LISTIFY-REST-ARGS n)=
 
 Collects the values =args[n]...args[arg-count] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
 
