@@ -227,11 +227,12 @@ Jump to =<label>= according to the comparison between =<n>= and the vm arg count
 
 =(LISTIFY-REST-ARGS n)=
 
-Collects the values =args[n]...args[arg-count] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
+Collects the values =args[n]...args[arg-count -1] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
 
-=(SUPPLIED-&KEYS)=
+=(PARSE-KEY-ARGS key-count key-literal-start key-frame-start)=
+=(PARSE-KEY-ARGS-AOK key-count key-literal-start key-frame-start)=
 
-If there is a =rest-slot= in this function, grovel over the =&rest= list in that stack slot to destructure the arguments and fill in the stack slots for the supplied keys. If there is no =rest-slot=, pop the top =arg-count - required+optional-arg-count= stack values and process these values instead. Fill in the unsupplied stack slot values with =#<unbound marker>=, so that defaulting code can check for this.
+Parse the passed arguments starting from the end of the =args= register. First, initialize all values =frame_pointer[key-frame-start]...frame_pointer[key-count]= with =#<unbound>=, so that defaulting code can check for this. For every second argument =KEY= scanned from the right, check to see if it matches any literal key value in =literals[key-literal-start]...literals[key-literal-start+key-count-1]=. Let =k= be the offset from =key-literal-start= where the match was found. Then bind the supplied argument corresponding to =KEY= to =frame_pointer[key-frame-start + k]=. We process keys in reverse order in this way to satisfy the CL constraint that the first appearance of a key/value pair is the one that supplies the value to the key binding.
 
 =(JUMP-IF-SUPPLIED <n> <label>)=
 
