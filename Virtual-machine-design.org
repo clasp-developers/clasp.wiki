@@ -225,15 +225,15 @@ This instruction when interpreted signals an invalid argument count error. (TODO
 
 Jump to =<label>= according to the comparison between =<n>= and the vm arg count register.
 
-=(LISTIFY-REST-ARGS n)=
+=(LISTIFY-REST-ARGS more-start)=
 
-Collects the values =args[n]...args[arg-count -1] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
+Collects the values =args[more-start]...args[arg-count -1] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
 
-=(PARSE-KEY-ARGS key-count key-literal-start key-frame-start)=
+=(PARSE-KEY-ARGS more-start key-count key-literal-start key-frame-start)=
 
-=(PARSE-KEY-ARGS-AOK key-count key-literal-start key-frame-start)=
+=(PARSE-KEY-ARGS-AOK more-start key-count key-literal-start key-frame-start)=
 
-Parse the passed arguments starting from the end of the =args= register. First, initialize all values =frame_pointer[key-frame-start]...frame_pointer[key-count]= with =#<unbound>=, so that defaulting code can check for this. For every second argument =KEY= scanned from the right, check to see if it matches any literal key value in =literals[key-literal-start]...literals[key-literal-start+key-count-1]=. Let =k= be the offset from =key-literal-start= where the match was found. Then bind the supplied argument corresponding to =KEY= to =frame_pointer[key-frame-start + k]=. We process keys in reverse order in this way to satisfy the CL constraint that the first appearance of a key/value pair is the one that supplies the value to the key binding.
+Parse the passed arguments starting from the end of the =args= register (i.e. =args + arg-count - 1= down to =args + more-start=. First, initialize all values =frame_pointer[key-frame-start]...frame_pointer[key-count]= with =#<unbound>=, so that defaulting code can check for this. For every second argument =KEY= scanned from the right (we complain if the number of passed arguments is not even), check to see if it matches any literal key value in =literals[key-literal-start]...literals[key-literal-start+key-count-1]=. Let =k= be the offset from =key-literal-start= where the match was found. Then bind the supplied argument corresponding to =KEY= to =frame_pointer[key-frame-start + k]=. We process keys in reverse order in this way to satisfy the CL constraint that the first appearance of a key/value pair is the one that supplies the value to the key binding.
 
 TODO: What do we do with =:ALLOW-OTHER-KEYS=?
 
