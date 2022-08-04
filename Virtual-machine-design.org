@@ -51,6 +51,12 @@ when calling FOO we get
 then when the call to =PRINT= happens we call a bytecoded trampoline which will call the native function =PRINT= with the right arguments/entry point. Perhaps a special bytecode for doing this trampolining could be used.
 
 ** The instructions themselves
+*** ARG
+Arguments are passed in via the =args= register on the machine. The instruction
+
+=(ARG n)=
+
+references the nth entry in that registe.r
 *** REF
 Local variables get stored at the base of the current stack frame at known offsets. These can be referenced with
 
@@ -219,9 +225,9 @@ This instruction when interpreted signals an invalid argument count error. (TODO
 
 Jump to =<label>= according to the comparison between =<n>= and the vm arg count register.
 
-=(&REST)=
+=(LISTIFY-REST n)=
 
-Pops the top =arg-count - required+optional-arg-count= stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
+Collects the values =args[n]...args[arg-count] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
 
 =(SUPPLIED-&KEYS)=
 
@@ -365,7 +371,11 @@ struct vm {
   // The current bytecode function object.
   bytecode_closure_object *closure;
   // The current literals in the running module.
-  T_O literals*;
+  T_O* literals;
+  // The number of arguments being passed.
+  short arg_count;
+  // The arguments being passed.
+  T_O* args; 
   // The current program counter (an interior pointer) into the bytevector in the currently running module.
   unsigned char *pc;
 }
