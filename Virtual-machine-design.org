@@ -292,10 +292,23 @@ In the above, we could just have the bytecode closure for F contain entry pc-off
 
 =#(error error 2-arg-entry-point 3-arg-entry-point error error n-arg-entry-point)=
 
-*** Instructions for multiple values.
-=(PUSH-MULTIPLE-VALUES)=
+*** Multiple value instructions
 
-Takes the =values= register and pushes its elements on the stack. Used to implement =multiple-value-call=.
+=(PUSH-VALUES)=
+
+Push all values in the =values= register, then push the number of values pushed onto the top of the stack.
+
+=(POP-VALUES)=
+
+Pop the value =n= at the top of the stack, then pop the next =n= values off the stack to initialize the =values= register.
+
+=(MV-CALL)=
+
+=(MV-CALL-RECEIVING-SINGLE)=
+
+=(MV-CALL-RECEIVING-FIXED)=
+
+Pop the function at stack top, and call it with the =values= register as the argument.
 
 *** Additional instructions.
 The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
