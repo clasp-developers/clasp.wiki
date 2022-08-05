@@ -82,7 +82,7 @@ references the nth entry in the flat closure environment and pushes the value on
 
 =(CALL-RECEIVE-FIXED n m)=
 
-calls the stack-top function passing the next =n= elements on the stack as arguments and initializes some of the local variable region in the created frame with these arguments. It also indirects to the right entry point using =n=. After the call returns, these stack arguments appear as if they have been consumed.
+calls the function =*(stack - n)= with arguments =*(stack - n + 1), *(stack - n + 2), ... *(stack - 1)=. It also indirects to the right entry point using =n=. After the call returns, these stack arguments appear as if they have been consumed.
 
 For =CALL=, the multiple values of the call are stored in the multiple values register.
 
@@ -135,19 +135,19 @@ Jump to =<then-label>=.
 Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= if so.
 
 *** NLX instructions
-=ENTRY=
+=(ENTRY)=
 
 Creates a dynamic environment (which captures the state of the current
 stack and frame pointers). Push it to the stack, and also to the
 dynamic environment stack.
 
-=EXIT <label>=
+=(EXIT <label>)=
 
 Pop a dynamic environment off the stack top, unwind up to that dynamic
 environment's frame, and do a relative PC-jump to =<label>= (which will
 be in the same module).
 
-=ENTRY-CLOSE=
+=(ENTRY-CLOSE)=
 
 Pop a block dynamic environment from the dynamic environment stack
 (not the VM stack), marking it as invalid.
