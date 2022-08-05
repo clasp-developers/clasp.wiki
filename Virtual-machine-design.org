@@ -298,6 +298,12 @@ In the above, we could just have the bytecode closure for F contain entry pc-off
 
 Push all values in the =values= register, then push the number of values pushed onto the top of the stack.
 
+=(APPEND-VALUES)=
+
+Like =PUSH-VALUES=, but pops the value =n= from the stack first, then pushes all values in the =values= register. =n= is then added to the number of values just pushed on the stack.
+
+This has the effect of appending the multiple values in =values= with the multiple values which have already been pushed onto the stack. This is useful for implementing =multiple-value-call= with more than one argument form.
+
 =(POP-VALUES)=
 
 Pop the value =n= at the top of the stack, then pop the next =n= values off the stack to initialize the =values= register.
