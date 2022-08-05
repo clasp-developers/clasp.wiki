@@ -292,6 +292,11 @@ In the above, we could just have the bytecode closure for F contain entry pc-off
 
 =#(error error 2-arg-entry-point 3-arg-entry-point error error n-arg-entry-point)=
 
+*** Instructions for multiple values.
+=(PUSH-MULTIPLE-VALUES)=
+
+Takes the =values= register and pushes =values-count= values on the stack. Used to implement =multiple-value-call=.
+
 *** Additional instructions.
 The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
 
