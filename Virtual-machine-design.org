@@ -231,7 +231,7 @@ Collects the values =args[more-start]...args[arg-count -1] stack values and puts
 
 =(PARSE-KEY-ARGS more-start key-count key-literal-start key-frame-start)=
 
-=(PARSE-KEY-ARGS-AOK more-start key-count key-literal-start key-frame-start)=
+The sign of =key-count= is used as a flag for &ALLOW-OTHER-KEYS being present in the lambda list. This bounds the number of keywords to 127, but that's more than enough given that we probably don't have more than 250 call arguments.
 
 Parse the passed arguments starting from the end of the =args= register (i.e. =args + arg-count - 1= down to =args + more-start=. First, initialize all values =frame_pointer[key-frame-start]...frame_pointer[key-count]= with =#<unbound>=, so that defaulting code can check for this. For every second argument =KEY= scanned from the right (we complain if the number of passed arguments is not even), check to see if it matches any literal key value in =literals[key-literal-start]...literals[key-literal-start+key-count-1]=. Let =k= be the offset from =key-literal-start= where the match was found. Then bind the supplied argument corresponding to =KEY= to =frame_pointer[key-frame-start + k]=. We process keys in reverse order in this way to satisfy the CL constraint that the first appearance of a key/value pair is the one that supplies the value to the key binding.
 
