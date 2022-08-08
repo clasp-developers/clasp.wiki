@@ -99,7 +99,7 @@ pops the stack top and sets the frame pointer (local variable region) slot at of
 *** MAKE-CELL
 =(MAKE-CELL)=
 
-Creates a value cell and puts it on the stack. We can use =cons= for this, but it would be cool to have a more compact representation.
+Creates a value cell, pops the stack top and initializes the cell with that value, and puts the cell on the stack. We can use =cons= for this, but it would be cool to have a more compact representation.
 
 *** CELL-REF
 =(CELL-REF)=
