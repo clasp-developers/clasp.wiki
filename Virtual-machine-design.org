@@ -222,9 +222,13 @@ Sets the symbol value of the symbol at literal offset =<n>= to the value at the 
 
 Compare =arg-count= to =<n>= according to the comparison. Error with an invalid argument count error if the comparison fails.
 
-=(BIND-OPTIONAL-ARGS optional-start optional-count optional-frame-offset)=
+=(BIND-REQUIRED-ARGS required-count)=
 
-Copy =optional-count= arguments from =args + optional-start= into =frame-pointer + optional-frame-offset=. If there are less arguments than =optional-count=, then set the remaining frame slots to =#<unbound>=.
+Copy =required-count= arguments from =args= into =frame-pointer=.
+
+=(BIND-OPTIONAL-ARGS optional-start optional-count)=
+
+Copy =optional-count= arguments from =args + optional-start= into =frame-pointer + optional-start=. If there are less arguments than =optional-count=, then set the remaining frame slots to =#<unbound>=.
 
 =(LISTIFY-REST-ARGS more-start)=
 
@@ -255,26 +259,25 @@ Examples:
 #(#<FDEFN *> #<FDEFN +>)
 
 ;; Bytecode for F
-                          ; x will be in the 0th stack slot, since the caller put it there
-                          ; same for G.
-                          ; that's how it initialized the base pointer to the start of the arg region.
-                          ; y might be in the 1st stack slot.
-n-arg-entry-point:
-(JUMP-IF-ARG-COUNT> 3 error)             ; Die if the vm arg count register is less than max supplied.
-(JUMP-IF-ARG-COUNT< 2 error)             ; Die if the vm arg count register is less than required.
+                                      ; The passed arguments are at vm.args.
+(CHECK-ARG-COUNT<= 3)                 ; Die if the vm arg count register is less than max supplied.
+(CHECK-ARG-COUNT>= 2)                 ; Die if the vm arg count register is less than required.
 
-(JUMP-IF-ARG-COUNT> 2 3-arg-entry-point) ; Go to the main entry point where all arguments have been supplied.
-2-arg-entry-point:                    ; Compute Y
+(BIND-REQUIRED-ARGS 2)                ; Copy X and G into frame slots 0 and 1.
+(BIND-OPTIONAL-ARGS 2 1)              ; Copy Y into frame slot 2 if supplied, otherwise #<unbound>            
+(JUMP-IF-SUPPLIED main)               ; Go to the main entry point where all arguments have been supplied.
+                                      ; Compute Y
 (REF 0)                               ; X
 (REF 1)                               ; G
 (CONST 0)                             ; #<FDEFN *>
 (CALL 2)
-(BIND 1 3)                            ; BIND Z                            
+(SET 3)                               ; BIND Z
+(CONST 1)                             ; #<FDEFN +>              
 (REF 3)                               ; Z
 (REF 3)                               ; Z
-(CONST 1)                             ; #<FDEFN +>
 (CALL 2)
-3-arg-entry-point:                    ; Main entry point: X G Y are at stack slots 0 1 2 at this point 
+(SET 2)                               ; BIND Y
+main:                                 ; Main entry point: X G Y are at stack slots 0 1 2 at this point 
 (REF 0)                               ; X
 (REF 1)                               ; G
 (REF 2)                               ; Y
@@ -282,14 +285,7 @@ n-arg-entry-point:
 (CALL 3)
 (RETURN)
 
-error:
-(INVALID-ARG-COUNT)       ; Let's try and keep this byte code instruction operandless and figure out the error message another way.
-
 #+END_SRC
-
-In the above, we could just have the bytecode closure for F contain entry pc-offsets like so:
-
-=#(error error 2-arg-entry-point 3-arg-entry-point error error n-arg-entry-point)=
 
 *** Multiple value instructions
 
@@ -353,13 +349,13 @@ compiles to
 #(5 #<FDEFN PRINT> #<FUNCTION (LAMBDA () :IN F)> #<FDEFN +>)
 
 ;; Bytecode for F
-                   ; X should already be in the 0th stack slot.
-                   ; F understands that it has 1 non-argument local, so the stack pointer makes room for it.
+(BIND-REQUIRED-ARGS 1) ; Copy X into the 0th frame slot.
+                       ; The stack pointer is at frame-pointer + 1, since that's the frame size.
 (CONST 0)          ; Pushes 5 to stack top
 (BIND 1 1)         ; Pops 5 off stack top and binds it to Y (which the compiler has determined to be at stack slot 1).
 
-(REF 1)            ; Push Y to stack top
 (CONST 1)          ; Push #<FDEFN PRINT> to stack top
+(REF 1)            ; Push Y to stack top
 (CALL 1)           ; Call PRINT with 1 argument (Y), pops both values off the stack. MV_REG = 5 after the call.
 
 (REF 0)            ; Push X to stack top
