@@ -227,7 +227,7 @@ Jump to =<label>= according to the comparison between =<n>= and the vm arg count
 
 =(SUPPLY-OPTIONAL-ARGS optional-start optional-count optional-frame-offset)=
 
-Copy =optional-count= arguments from =args + optional-start= into =frame-pointer + optional-frame-offset+. If there are less arguments than =optional-count=, then set the remaining frame slots to =#<unbound>=.
+Copy =optional-count= arguments from =args + optional-start= into =frame-pointer + optional-frame-offset+=. If there are less arguments than =optional-count=, then set the remaining frame slots to =#<unbound>=.
 
 =(LISTIFY-REST-ARGS more-start)=
 
