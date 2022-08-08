@@ -146,6 +146,14 @@ be in the same module).
 Pop a block dynamic environment from the dynamic environment stack
 (not the VM stack), marking it as invalid.
 
+=(CATCH <label>)=
+
+Pop a tag off the stack, creating a catch frame for it in the dynamic environment. When the tag is thrown to, control resumes at =<label>=.
+
+=(CATCH-CLOSE)=
+
+Pop a catch frame off the dynamic environment.
+
 =(THROW)=
 
 Pop a tag off the stack, and throw to it.
