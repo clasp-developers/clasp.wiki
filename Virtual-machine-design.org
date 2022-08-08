@@ -415,6 +415,10 @@ struct bytecode_closure {
 
 // The template for a bytecode closure
 struct bytecode_function {
+  // A self pointer. We have this slot at the same offset as bytecode_closure.template
+  // so that the same indirection can be used to get the template for both without runtime
+  // type dispatch.
+  bytecode_function *template;
   // This function's containing module.
   bytecode_module *module;
   // The frame size this function needs for local variables.
