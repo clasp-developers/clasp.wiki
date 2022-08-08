@@ -422,7 +422,8 @@ struct bytecode_function {
   // Number of closure values in the environment
   unsigned short environment_size;
   // Entry point into the bytes vector in the containing module.
-  // This is an interior pointers to make dumping/loading/GC considerations easier.
+  // This is an interior pointer, but we might want to make it an offset
+  // in the future to make dumping/loading/GC easier.
   unsigned char *entry_pc;
 }
 #+END_SRC
