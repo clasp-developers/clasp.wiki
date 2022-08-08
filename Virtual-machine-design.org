@@ -261,9 +261,9 @@ Examples:
 (BIND-OPTIONAL-ARGS 2 1)              ; Copy Y into frame slot 2 if supplied, otherwise #<unbound>            
 (JUMP-IF-SUPPLIED main)               ; Go to the main entry point where all arguments have been supplied.
                                       ; Compute Y
+
 (REF 0)                               ; X
 (REF 1)                               ; G
-(CONST 0)                             ; #<FDEFN *>
 (CALL 2)
 (SET 3)                               ; BIND Z
 (CONST 1)                             ; #<FDEFN +>              
@@ -361,9 +361,9 @@ compiles to
 (RETURN)           ; Takes  all remaining values on the stack, puts it in the MV register, and returns it.
 
 ;; Bytecode for (LAMBDA () :IN F)
+(CONST 3)          ; Push + on the stack.
 (CLOSURE 0)        ; Reference closure value 0 (i.e. X) and push it onto top of the stack
 (CLOSURE 1)        ; Reference closure value 1 (i.e. Y) and push it onto top of the stack
-(CONST 3)          ; Push + on the stack.
 (CALL 2)           ; Pop the top 3 stack values and call the top with the 2 arguments.
 (RETURN)           ; Stack is empty, leave the MV register as is.
 
