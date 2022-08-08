@@ -420,7 +420,7 @@ struct bytecode_function {
   // The frame size this function needs for local variables.
   unsigned short locals_frame_size;
   // Number of closure values in the environment
-  unsigned int environment_size;
+  unsigned short environment_size;
   // Entry point into the bytes vector in the containing module.
   // This is an interior pointers to make dumping/loading/GC considerations easier.
   unsigned char *entry_pc;
