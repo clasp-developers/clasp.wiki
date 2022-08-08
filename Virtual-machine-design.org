@@ -201,7 +201,7 @@ Pops one dynamic binding frame off the dynamic environment.
 
 =(PROGV)=
 
-Pop a list of values and then a list of symbols off the stack, dynamically binding the symbols to those values as if by the special operator =progv=, pushing the resulting binding frame onto the dynamic environment.
+Pops a list of values, then a list of symbols off the stack, dynamically binding the symbols to those values as if by the special operator =progv=, pushing the resulting binding frame onto the dynamic environment.
 
 =(SYMBOL-VALUE <n>)=
 
