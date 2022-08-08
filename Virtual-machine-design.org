@@ -146,6 +146,10 @@ be in the same module).
 Pop a block dynamic environment from the dynamic environment stack
 (not the VM stack), marking it as invalid.
 
+=(THROW)=
+
+Pop a tag off the stack, and throw to it.
+
 **** Rationale
 The advantage of this proposal is that the bytecode becomes
 significantly smaller on two axes. There is no longer an indirect
