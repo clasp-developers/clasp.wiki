@@ -51,12 +51,6 @@ when calling FOO we get
 then when the call to =PRINT= happens we call a bytecoded trampoline which will call the native function =PRINT= with the right arguments/entry point. Perhaps a special bytecode for doing this trampolining could be used.
 
 ** The instructions themselves
-*** ARG
-Arguments are passed in via the =args= register on the machine. The instruction
-
-=(ARG n)=
-
-references the nth entry in that registe.r
 *** REF
 Local variables get stored at the base of the current stack frame at known offsets. These can be referenced with
 
@@ -425,26 +419,11 @@ struct bytecode_function {
   bytecode_module *module;
   // The frame size this function needs for local variables.
   unsigned short locals_frame_size;
-  // Number of required args.
-  unsigned short required;
-  // Number of optional args.
-  unsigned short optional;
-  // The frame slot for the &REST arg if there is one.
-  unsigned short rest_slot;
-  // A fixed offset (to be added to key-consts) for where the stack slots for the keyword arguments are.
-  unsigned short key_start;
-  // An array of named &KEY symbols.
-  T_O *key_consts;
-  // Packed flags for:
-  //  1. If lambda list has &REST
-  //  2. If lambda list has &KEY
-  //  3. If lambda list has &ALLOW-OTHER-KEYS
-  unsigned byte flags;
   // Number of closure values in the environment
   unsigned int environment_size;
-  // Entry points into the bytes vector in the containing module.
-  // These are offsets instead of an interior pointers to make dumping/loading/GC considerations easier.
-  unsigned int entry_pcs[N_ENTRY_POINTS];
+  // Entry point into the bytes vector in the containing module.
+  // This is an interior pointers to make dumping/loading/GC considerations easier.
+  unsigned void* entry_pc;
 }
 #+END_SRC
 
