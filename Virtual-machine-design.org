@@ -213,17 +213,14 @@ Gets the symbol value of the symbol at literal offset =<n>=.
 
 Sets the symbol value of the symbol at literal offset =<n>= to the value at the top of the stack, popping it.
 *** Lambda list processing instructions
-=(INVALID-ARG-COUNT)=
-
-This instruction when interpreted signals an invalid argument count error. (TODO: design a compact way of getting the invalid arg count and the actual number of counts supplied to give a nice error message here.)
 
 #+BEGIN_SRC
-(JUMP-IF-ARG-COUNT> <n> <label>)
-(JUMP-IF-ARG-COUNT< <n> <label>)
-(JUMP-IF-ARG-COUNT/= <n> <label>)
+(CHECK-ARG-COUNT= <n>)
+(CHECK-ARG-COUNT< <n>)
+(CHECK-ARG-COUNT> <n>)
 #+END_SRC
 
-Jump to =<label>= according to the comparison between =<n>= and the vm arg count register.
+Compare =arg-count= to =<n>= according to the comparison. Error with an invalid argument count error if the comparison fails.
 
 =(BIND-OPTIONAL-ARGS optional-start optional-count optional-frame-offset)=
 
