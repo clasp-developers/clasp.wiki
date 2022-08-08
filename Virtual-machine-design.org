@@ -228,7 +228,7 @@ Copy =optional-count= arguments from =args + optional-start= into =frame-pointer
 
 =(LISTIFY-REST-ARGS more-start)=
 
-Collects the values =args[more-start]...args[arg-count -1] stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
+Collects the values =args[more-start]...args[arg-count -1]= stack values and puts them in a list on the stack at the frame slot =rest-slot=. This is used to implement =&rest= args.
 
 =(PARSE-KEY-ARGS more-start key-count key-literal-start key-frame-start)=
 
