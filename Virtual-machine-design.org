@@ -423,7 +423,7 @@ struct bytecode_function {
   unsigned int environment_size;
   // Entry point into the bytes vector in the containing module.
   // This is an interior pointers to make dumping/loading/GC considerations easier.
-  unsigned void* entry_pc;
+  unsigned char *entry_pc;
 }
 #+END_SRC
 
