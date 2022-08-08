@@ -193,11 +193,15 @@ Dynamic variables are common in Lisp, so it's worth having these instructions to
 
 =(SPECIAL-BIND <n>)=
 
-Special binds the symbol at literal offset =<n>= to the value at the top of the stack. The value gets popped, and the  resulting binding frame is put onto the stack.
+Special binds the symbol at literal offset =<n>= to the value at the top of the stack. The value gets popped, and the  resulting binding frame is put onto the dynamic environment.
 
 =(UNBIND)=
 
-Unbinds the symbol value contained in the binding frame at the top of the stack (popping it).
+Pops one dynamic binding frame off the dynamic environment.
+
+=(PROGV)=
+
+Pop a list of values and then a list of symbols off the stack, dynamically binding the symbols to those values, pushing the binding frame onto the dynamic environment.
 
 =(SYMBOL-VALUE <n>)=
 
