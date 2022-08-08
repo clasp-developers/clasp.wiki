@@ -216,8 +216,8 @@ Sets the symbol value of the symbol at literal offset =<n>= to the value at the 
 
 #+BEGIN_SRC
 (CHECK-ARG-COUNT= <n>)
-(CHECK-ARG-COUNT< <n>)
-(CHECK-ARG-COUNT> <n>)
+(CHECK-ARG-COUNT<= <n>)
+(CHECK-ARG-COUNT>= <n>)
 #+END_SRC
 
 Compare =arg-count= to =<n>= according to the comparison. Error with an invalid argument count error if the comparison fails.
