@@ -226,9 +226,9 @@ Compare =arg-count= to =<n>= according to the comparison. Error with an invalid 
 
 Copy =required-count= arguments from =args= into =frame-pointer=.
 
-=(BIND-OPTIONAL-ARGS optional-start optional-count)=
+=(BIND-OPTIONAL-ARGS required-count optional-count)=
 
-Copy =optional-count= arguments from =args + optional-start= into =frame-pointer + optional-start=. If there are less arguments than =optional-count=, then set the remaining frame slots to =#<unbound>=.
+Copy =optional-count= arguments from =args + required-count= into =frame-pointer + required-count=. If there are less arguments than =optional-count=, then set the remaining frame slots to =#<unbound>=.
 
 =(LISTIFY-REST-ARGS more-start)=
 
