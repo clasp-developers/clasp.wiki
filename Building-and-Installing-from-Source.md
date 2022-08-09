@@ -6,22 +6,22 @@ The build requirements of clasp must be installed before beginning the build. Fo
 
 ## Arch
 ```sh
-pacman -S binutils boost clang gmp fmt libbsd libffi libunwind llvm ncurses ninja sbcl
+pacman -S binutils boost clang gmp fmt libunwind llvm ninja sbcl
 ```
 
 ## Debian/Ubuntu
 ```sh
-apt install -y binutils-gold clang-114 libclang-14-dev libfmt-dev libboost-dev libbsd-dev libclang-cpp14-dev libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-14 ninja-build sbcl zlib1g-dev pkg-config
+apt install -y binutils-gold clang-114 libclang-14-dev libfmt-dev libboost-dev libclang-cpp14-dev libelf-dev libgmp-dev libunwind-dev llvm-14 ninja-build sbcl pkg-config
 ```
 
 ## Fedora
 ```sh
-dnf install boost-devel clang elfutils-libelf-devel fmt-devel gmp-devel libbsd-devel libffi-devel libunwind-devel llvm-devel ncurses-devel ninja-build sbcl zlib-devel
+dnf install boost-devel clang elfutils-libelf-devel fmt-devel gmp-devel libunwind-devel llvm-devel ninja-build sbcl
 ```
 
 ## MacOS 
 ```sh
-brew install boost gmp fmt libffi libunwind-headers llvm ninja pkg-config sbcl
+brew install boost gmp fmt libunwind-headers llvm ninja pkg-config sbcl
 ```
 
 # Building and Installing
