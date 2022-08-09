@@ -122,7 +122,7 @@ Creates =n= closures from the =n= function templates in the literals vector star
 *** INITIALIZE-CLOSURE
 =(INITIALIZE-CLOSURE n)=
 
-Initialize the environment of the closure at frame slot =n= with the top =m= stack top values. The =m= values are then popped in the process.
+Initialize the environment of the closure at frame slot =n= with the top =m= stack top values, where =m= is a property of the function template. The =m= values are then popped in the process.
 
 *** RETURN
 =(RETURN)=
