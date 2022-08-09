@@ -113,6 +113,17 @@ Pops the value off the stack top and puts it in the value cell on the new stack 
 =(MAKE-CLOSURE n)=
 
 Takes the function template at index =n= in the literal table of the code object and creates a flat closure with the =m= top values of the stack, where =m= is a property of the template. This closure object is then pushed onto the top of the stack. The =m= values are then popped in the process.
+
+*** LABELS
+=(LABELS n literal-start frame-start)=
+
+Creates =n= closures from the =n= function templates in the literals vector starting from =literal-start=, binding them to the =n= frame slots starting from =frame-start=. This, along with =INITIALIZE-CLOSURE=, is used for implementing mutually recursive functions (i.e. =CL:LABELS=) without additional indirection.
+
+*** INITIALIZE-CLOSURE
+=(INITIALIZE-CLOSURE n)=
+
+Initialize the environment of the closure at frame slot =n= with the top =m= stack top values. The =m= values are then popped in the process.
+
 *** RETURN
 =(RETURN)=
 
