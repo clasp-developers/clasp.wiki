@@ -124,10 +124,15 @@ Takes the function template at index =n= in the literal table of the code object
 
 Initialize the environment of the closure at frame slot =n= with the top =m= stack top values, where =m= is a property of the function template. The =m= values are then popped in the process.
 
+*** POP
+=(POP)=
+
+Pops a single value off the stack top and puts it into the =values= register as a single value.
+
 *** RETURN
 =(RETURN)=
 
-Kills the current stack frame and returns. If there are any stack top values, they get converted to multiple values and those are returned instead. If none, the multiple values register is kept as is. (XXX: is this scheme workable???)
+Kills the current stack frame and returns from the function. The =values= register is kept as is.
 
 *** JUMP
 =(JUMP <then-label>)=
