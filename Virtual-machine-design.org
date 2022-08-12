@@ -50,7 +50,7 @@ when calling FOO we get
 
 then when the call to =PRINT= happens we call a bytecoded trampoline which will call the native function =PRINT= with the right arguments/entry point. Perhaps a special bytecode for doing this trampolining could be used.
 
-** Representing large operands.
+** Representing large operands
 
 By default, operands for the VM instructions are =(unsigned-byte 8)=. However, for large functions, we may want operands up to =(unsigned-byte 16)= in size. For these cases, we use a prefix bytecode (with the last possible opcode available, because it will be used very infrequently, and should be last in a switch-case). So
 
