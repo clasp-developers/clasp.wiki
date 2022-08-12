@@ -52,11 +52,11 @@ then when the call to =PRINT= happens we call a bytecoded trampoline which will 
 
 ** Representing large operands.
 
-By default, operands for the VM instructions are =(unsigned-byte 8)=. However, for large functions, we may want operands up to =(unsigned-byte 16)= in size. For these cases, we use a prefix bytecode (with value 255, because it will be used very infrequently.
+By default, operands for the VM instructions are =(unsigned-byte 8)=. However, for large functions, we may want operands up to =(unsigned-byte 16)= in size. For these cases, we use a prefix bytecode (with the last possible opcode available, because it will be used very infrequently, and should be last in a switch-case). So
 
-=(LONG-PREFIX) = 255=
+=(LONG-PREFIX)=
 
-which dispatches on the next bytecode as normal except making the operation now accept an =(unsigned-byte 16)= operand. For uncommon (or slow) wide offset control flow constructs such as =CATCH= and =JUMP-IF-SUPPLIED=, the prefix extends the =(signed-byte 8)= operand to a =(signed-byte 16)= operand.
+dispatches on the next bytecode as normal except making the operation now accept an =(unsigned-byte 16)= operand. For uncommon (or slow) wide offset control flow constructs such as =CATCH= and =JUMP-IF-SUPPLIED=, the prefix extends the =(signed-byte 8)= operand to a =(signed-byte 16)= operand.
 
 The most common control flow instructions (=JUMP=, =JUMP-IF=, =EXIT=) do not use this scheme. They have distinct opcodes for different sized labels rather than prefixes, since jump targets larger than a signed byte are common and need to be fast for these instructions.
 
