@@ -56,7 +56,7 @@ By default, operands for the VM instructions are =(unsigned-byte 8)=. However, f
 
 =(LONG-PREFIX)=
 
-dispatches on the next bytecode as normal except making the operation now accept an =(unsigned-byte 16)= operand. For uncommon (or slow) wide offset control flow constructs such as =CATCH= and =JUMP-IF-SUPPLIED=, the prefix extends the =(signed-byte 8)= operand to a =(signed-byte 16)= operand.
+will dispatch on the next bytecode operation, but making it so that the operation now accepts an =(unsigned-byte 16)= operand. For uncommon (or slow) wide offset control flow constructs such as =CATCH= and =JUMP-IF-SUPPLIED=, the prefix extends the pc-relative =(signed-byte 8)= operand to a =(signed-byte 16)= operand.
 
 The most common control flow instructions (=JUMP=, =JUMP-IF=, =EXIT=) do not use this scheme. They have distinct opcodes for different sized labels rather than prefixes, since jump targets larger than a signed byte are common and need to be fast for these instructions.
 
