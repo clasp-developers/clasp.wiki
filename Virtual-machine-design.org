@@ -370,6 +370,14 @@ Pop the value =n= at the top of the stack, then pop the next =n= values off the 
 
 Pop the function at stack top, and call it with the =values= register as the argument.
 
+**** Note
+An alternative design for the MV-CALL instructions goes like this:
+
+The MV-CALL instruction directly pops off the unknown values off the top of the stack (i.e. the number of values and then that number of values) and goes. This avoids copying into a temporary args vector in the underlying VM but adds a =PUSH-VALUES= for the most common case of =multiple-value-call=, which is with one argument form.
+
+=karlosz> "You'd have to put in a PUSH-VALUES for 1 arg forms but that's compensated by ditching a POP-VALUES on >1 arg forms
+and you save 1 (VLA) copy for >1 arg forms."=
+
 *** Additional instructions.
 The following are additional instructions to shorten/speed up the bytecode, in descending order of worthwhileness.
 
