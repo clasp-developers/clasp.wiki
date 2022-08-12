@@ -376,8 +376,8 @@ An alternative design for the =MV-CALL= instructions goes like this:
 The =MV-CALL= instruction directly pops off the unknown values off the top of the stack (i.e. the number of values and then that number of values) and goes. This avoids copying into a temporary args vector in the underlying VM but adds a =PUSH-VALUES= for the most common case of =multiple-value-call=, which is with one argument form.
 
 #+BEGIN_QUOTE
-karlosz> "You'd have to put in a PUSH-VALUES for 1 arg forms but that's compensated by ditching a POP-VALUES on >1 arg forms
-and you save 1 (VLA) copy for >1 arg forms."=
+karlosz> You'd have to put in a PUSH-VALUES for 1 arg forms but that's compensated by ditching a POP-VALUES on >1 arg forms
+and you save 1 (VLA) copy for >1 arg forms.
 #+END_QUOTE
 
 *** Additional instructions.
