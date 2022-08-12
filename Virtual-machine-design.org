@@ -50,6 +50,21 @@ when calling FOO we get
 
 then when the call to =PRINT= happens we call a bytecoded trampoline which will call the native function =PRINT= with the right arguments/entry point. Perhaps a special bytecode for doing this trampolining could be used.
 
+** Representing large operands.
+
+By default, operands for the VM instructions are =(unsigned-byte 8)=. However, for large functions, we may want operands up to =(unsigned-byte 16)= in size. For these cases, we use a prefix bytecode (with value 255, because it will be used very infrequently.
+
+=(LONG-PREFIX) = 255=
+
+which dispatches on the next bytecode as normal except making the operation now accept an =(unsigned-byte 16)= operand. For uncommon (or slow) wide offset control flow constructs such as =CATCH= and =JUMP-IF-SUPPLIED=, the prefix extends the =(signed-byte 8)= operand to a =(signed-byte 16)= operand.
+
+The most common control flow instructions (=JUMP=, =JUMP-IF=, =EXIT=) do not use this scheme. They have distinct opcodes for different sized labels rather than prefixes, since jump targets larger than a signed byte are common and need to be fast for these instructions.
+
+**** Rationale
+CLISP uses a variable length encoding scheme for the operands, which are decompressed on the fly during VM interpretation of the bytecode. This scheme uses the MSB of a byte as the continuation bit and sign extends.
+
+The scheme proposed above is much faster mostly because operands do not need to be decoded and unnaturally sign-extended from the 7th bit of each byte. It also is almost always more compact. This is because we can represent the full range of 0-255 for instructions like =REF=, =CONST= without a prefix using the prefix scheme, while CLISP can only represent 0-127 because it dedicates one bit as the continuation bit. Functions rarely have more than 255 locals, and if they do, code size is clearly not a problem. (It's a strict win up until 383 locals, because we had saved a byte already for 128-255). Hence, we speed up and make more compact 99% of the cases.
+
 ** The instructions themselves
 *** REF
 Local variables get stored at the base of the current stack frame at known offsets. These can be referenced with
@@ -137,12 +152,24 @@ Kills the current stack frame and returns from the function. The =values= regist
 *** JUMP
 =(JUMP <then-label>)=
 
-Jump to =<then-label>=.
+#+BEGIN_SRC
+=(JUMP-8 <then-label>)=
+=(JUMP-16 <then-label>)=
+=(JUMP-24 <then-label>)-=
+#+END_SRC
+
+Jump to =<then-label>= (a signed pc-relative offset).
 
 *** JUMP-IF
 =(JUMP-IF <then-label>)=
 
-Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= if so.
+#+BEGIN_SRC
+=(JUMP-IF-8 <then-label>)=
+=(JUMP-IF-16 <then-label>)=
+=(JUMP-IF-24 <then-label>)-=
+#+END_SRC
+
+Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= (a signed pc-relative offset) if so.
 
 *** NLX instructions
 =(ENTRY)=
@@ -152,6 +179,12 @@ stack and frame pointers). Push it to the stack, and also to the
 dynamic environment stack.
 
 =(EXIT <label>)=
+
+#+BEGIN_SRC
+=(EXIT-8 <then-label>)=
+=(EXIT-16 <then-label>)=
+=(EXIT-24 <then-label>)-=
+#+END_SRC
 
 Pop a dynamic environment off the stack top, unwind up to that dynamic
 environment's frame, and do a relative PC-jump to =<label>= (which will
@@ -164,7 +197,7 @@ Pop a block dynamic environment from the dynamic environment stack
 
 =(CATCH <label>)=
 
-Pop a tag off the stack, creating a catch frame for it in the dynamic environment. When the tag is thrown to, control resumes at =<label>=.
+Pop a tag off the stack, creating a catch frame for it in the dynamic environment. When the tag is thrown to, control resumes at =<label>=. The signed offset is made larger with LONG prefixes.
 
 =(CATCH-CLOSE)=
 
@@ -268,7 +301,7 @@ Parse the passed arguments starting from the end of the =args= register (i.e. =a
 
 =(JUMP-IF-SUPPLIED <n> <label>)=
 
-Jump to =<label>= if the nth frame slot is not the unbound marker.
+Jump to =<label>= if the nth frame slot is not the unbound marker. The signed offset is made larger with LONG prefixes.
 
 Examples:
 
