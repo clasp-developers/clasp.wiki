@@ -58,7 +58,7 @@ By default, operands for the VM instructions are =(unsigned-byte 8)=. However, f
 
 will dispatch on the next bytecode operation, but making it so that the operation now accepts an =(unsigned-byte 16)= operand. For uncommon (or slow) wide offset control flow constructs such as =CATCH= and =JUMP-IF-SUPPLIED=, the prefix extends the pc-relative =(signed-byte 8)= operand to a =(signed-byte 16)= operand.
 
-The most common control flow instructions (=JUMP=, =JUMP-IF=, =EXIT=) do not use this scheme. They have distinct opcodes for different sized labels rather than prefixes, since jump targets larger than a signed byte are common and need to be fast for these instructions.
+Control flow instructions do not use this scheme. They have distinct opcodes for different sized labels rather than prefixes, since control targets larger than a signed byte are common and need to be fast.
 
 **** Rationale
 CLISP uses a variable length encoding scheme for the operands, which are decompressed on the fly during VM interpretation of the bytecode. This scheme uses the MSB of a byte as the continuation bit and sign extends.
@@ -197,7 +197,12 @@ Pop a block dynamic environment from the dynamic environment stack
 
 =(CATCH <label>)=
 
-Pop a tag off the stack, creating a catch frame for it in the dynamic environment. When the tag is thrown to, control resumes at =<label>=. The signed offset is made larger with LONG prefixes.
+#+BEGIN_SRC
+(CATCH-8 <then-label>)
+(CATCH-16 <then-label>)
+#+END_SRC
+
+Pop a tag off the stack, creating a catch frame for it in the dynamic environment. When the tag is thrown to, control resumes at =<label>=. There is no 24-bit label variant of this instruction because =CATCH= points within the function, so we probably don't need it.
 
 =(CATCH-CLOSE)=
 
@@ -301,7 +306,12 @@ Parse the passed arguments starting from the end of the =args= register (i.e. =a
 
 =(JUMP-IF-SUPPLIED <n> <label>)=
 
-Jump to =<label>= if the nth frame slot is not the unbound marker. The signed offset is made larger with LONG prefixes.
+#+BEGIN_SRC
+(JUMP-IF-SUPPLIED-8 <n> <then-label>)
+(JUMP-IF-SUPPLIED-16 <then-label>)
+#+END_SRC
+
+Jump to =<label>= if the nth frame slot is not the unbound marker. There is no 24-bit label variant because we probably don't need it, as this instruction will point function locally.
 
 Examples:
 
