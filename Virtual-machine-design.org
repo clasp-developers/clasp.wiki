@@ -118,11 +118,13 @@ Creates a value cell, pops the stack top and initializes the cell with that valu
 
 *** CELL-REF
 =(CELL-REF)=
+
 Pops the value cell on the stack top and pushes the value inside the cell onto the stack.
 
 *** CELL-SET
 =(CELL-SET)=
-Pops the value off the stack top and puts it in the value cell on the new stack top, popping that value cell as well.
+
+Pops the value cell on the stack top, then pops a value off the stack to put in that value cell.
 
 *** MAKE-CLOSURE
 =(MAKE-CLOSURE n)=
