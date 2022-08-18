@@ -146,6 +146,11 @@ Initialize the environment of the closure at frame slot =n= with the top =m= sta
 
 Pops a single value off the stack top and puts it into the =values= register as a single value.
 
+*** PUSH
+=(PUSH)=
+
+Pushes the first value of the =values= register (or NIL if no values) to the stack.
+
 *** RETURN
 =(RETURN)=
 
