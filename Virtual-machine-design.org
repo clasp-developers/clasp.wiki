@@ -179,11 +179,10 @@ Jump to =<then-label>= (a signed pc-relative offset).
 Pops the top of the stack, checks if the value is non-NIL, then branches to =<then-label>= (a signed pc-relative offset) if so.
 
 *** NLX instructions
-=(ENTRY)=
+=(ENTRY <n>)=
 
 Creates a dynamic environment (which captures the state of the current
-stack and frame pointers). Push it to the stack, and also to the
-dynamic environment stack.
+stack and frame pointers) and saves it in frame slot =n=.
 
 =(EXIT <label>)=
 
