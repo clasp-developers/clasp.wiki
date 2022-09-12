@@ -106,7 +106,7 @@ It treats the function pointer at =*(stack - n)= as the address to call. After t
 
 The function pointer will be word-aligned - so it will look like a fixnum and will be perfectly safe in the lexicals or on the stack.
 
-
+NOTE: I'm a little unsure what to do with the lcc_closure - it's going to be NULL
 
 Currently the ENTRY0 of each C++ exposed function looks like this...
 ```
@@ -132,7 +132,7 @@ If we wrapped exposed functions in bytecode wrappers then we could simplify this
     core::MultipleValues& returnValues = core::lisp_multipleValues();
     std::tuple<translate::from_object<ARGS,PUREOUTS>...> all_args(arg_tuple<0,Pols,ARGS...>::goFrame(lcc_args));
     return apply_and_return<RT,Pols,decltype(closure->fptr),
-                    decltype(all_args)>::go(returnValues,std::move(closure->fptr),std::move(all_args));
+                    decltype(all_args)>::go(returnValues,NULL /* lcc_closure is NULL */,std::move(all_args));
   }
 ```
 The wrapper would look like:
