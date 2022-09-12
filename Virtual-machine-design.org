@@ -99,12 +99,13 @@ For =CALL-RECEIVE-ONE=, the first return value of the call is pushed to the stac
 
 For =CALL-RECEIVE-FIXED=, the =m= return values of the call are each pushed on the stack. Defaulting to =NIL= is done for unsupplied values.
 
-*** CALL-ENTRYN (added by meister Sep 11, 2022)
-=(CALL-ENTRYN n)= 
-calls the ENTRYN function pointer =*(stack - n)= with nargs n and arguments =*(stack - n + 1), *(stack - n + 2), ... *(stack - 1)=. 
-It treats the function pointer at =*(stack - n)= as the address to call. After the call returns, these stack arguments appear to have been consumed.  It calls the function as return_type (function-pointer)(T_O* closure=NULL, size_t nargs, T_O* args ).
+*** CALL-ENTRY (added by meister Sep 11, 2022)
+=(CALL-ENTRY n)= 
 
-The function pointer will be word-aligned - so it will look like a fixnum and will be perfectly safe in the lexicals or on the stack.
+NOTE: I think this may be handled by a simple CALL instruction. I think I can inject entry-points directly into forms and have the bytecode compiler compile them.
+
+calls the entry-point =*(stack - n)= with nargs n and arguments =*(stack - n + 1), *(stack - n + 2), ... *(stack - 1)=. 
+It treats the entry-point at =*(stack - n)= as the address to call. After the call returns, these stack arguments appear to have been consumed.  It calls the function as return_type (function-pointer)(T_O* closure=NULL, size_t nargs, T_O* args ).
 
 NOTE: I'm a little unsure what to do with the lcc_closure - it's going to be NULL
 
@@ -135,16 +136,20 @@ If we wrapped exposed functions in bytecode wrappers then we could simplify this
                     decltype(all_args)>::go(returnValues,NULL /* lcc_closure is NULL */,std::move(all_args));
   }
 ```
+
+Note the idea needs to use entry-points otherwise it won't work with snapshot save/load.  
+Hardcoding addresses like I was first thinking this won't survive snapshot save/load.
+I'll have to use entry-points.  *But then how is this different from a regular call?*
+
 The wrapper would look like:
 ```
-(lambda (arg0 arg1 ... argN)
-    (cmp:call-cxx "function-name-dlsym" arg0 arg1 ... argN))
+(lambda (arg0 &optional arg1 &key (arg2 arg2default))
+    (cmp:call-cxx <entry-point> arg0 arg1 ... argN))
 ```
 
-The compiler would dlsym the "function-name-dlsym" and put the address of the function in the lexical.
 It would then generate the bytecode...
 ```
-const <function-dlsym-index>
+const <index-for-entry-point>
 <code-for-arg0>
 <code-for-arg1>
 ...
