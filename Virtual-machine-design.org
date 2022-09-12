@@ -106,6 +106,52 @@ It treats the function pointer at =*(stack - n)= as the address to call. After t
 
 The function pointer will be word-aligned - so it will look like a fixnum and will be perfectly safe in the lexicals or on the stack.
 
+
+
+Currently the ENTRY0 of each C++ exposed function looks like this...
+```
+  static inline gctools::return_type entry_point_n(core::T_O* lcc_closure, size_t lcc_nargs, core::T_O** lcc_args )
+  {
+    MyType* closure = gctools::untag_general<MyType*>((MyType*)lcc_closure);
+    INCREMENT_FUNCTION_CALL_COUNTER(closure);
+    MAKE_STACK_FRAME(frame,sizeof...(ARGS));
+    MAKE_SPECIAL_BINDINGS_HOLDER(numSpecialBindings, specialBindingsVLA,
+                                 lisp_lambdaListHandlerNumberOfSpecialVariables(closure->_lambdaListHandler));
+    core::StackFrameDynamicScopeManager scope(closure->_lambdaListHandler, numSpecialBindings,specialBindingsVLA,frame,sizeof...(ARGS));
+    lambdaListHandler_createBindings(closure->asSmartPtr(),closure->_lambdaListHandler,&scope, lcc_nargs, lcc_args  );
+    core::MultipleValues& returnValues = core::lisp_multipleValues();
+    std::tuple<translate::from_object<ARGS,PUREOUTS>...> all_args(arg_tuple<0,Pols,ARGS...>::goFrame(frame->arguments()));
+    return apply_and_return<RT,Pols,decltype(closure->fptr),decltype(all_args)>::go(returnValues,std::move(closure->fptr),std::move(all_args));
+  }
+```
+
+If we wrapped exposed functions in bytecode wrappers then we could simplify this to...
+```
+  static inline gctools::return_type entry_point_n(core::T_O* lcc_closure, size_t lcc_nargs, core::T_O** lcc_args )
+  {
+    core::MultipleValues& returnValues = core::lisp_multipleValues();
+    std::tuple<translate::from_object<ARGS,PUREOUTS>...> all_args(arg_tuple<0,Pols,ARGS...>::goFrame(lcc_args));
+    return apply_and_return<RT,Pols,decltype(closure->fptr),
+                    decltype(all_args)>::go(returnValues,std::move(closure->fptr),std::move(all_args));
+  }
+```
+The wrapper would look like:
+```
+(lambda (arg0 arg1 ... argN)
+    (cmp:call-cxx "function-name-dlsym" arg0 arg1 ... argN))
+```
+
+The compiler would dlsym the "function-name-dlsym" and put the address of the function in the lexical.
+It would then generate the bytecode...
+```
+const <function-dlsym-index>
+<code-for-arg0>
+<code-for-arg1>
+...
+<code-for-argN>
+CALL-CXX N
+```
+
 *** BIND
 =(BIND n m)=
 
