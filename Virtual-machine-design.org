@@ -102,9 +102,9 @@ For =CALL-RECEIVE-FIXED=, the =m= return values of the call are each pushed on t
 *** CXXCALL (added by meister Sep 11, 2022)
 =(CXXCALL n)= 
 calls the function pointer =*(stack - n)= with nargs n and arguments =*(stack - n + 1), *(stack - n + 2), ... *(stack - 1)=. 
-It treats the function pointer at =*(stack - n)= as the address to call. After the call returns, these stack arguments appear as if they have been consumed.  It calls the function as return_type (function-pointer)(T_O* closure=NULL, size_t nargs, T_O* args ).
+It treats the function pointer at =*(stack - n)= as the address to call. After the call returns, these stack arguments appear to have been consumed.  It calls the function as return_type (function-pointer)(T_O* closure=NULL, size_t nargs, T_O* args ).
 
-The function pointer will be a word aligned pointer - so it will look like a fixnum and will be perfectly safe in the lexicals or on the stack.
+The function pointer will be word-aligned - so it will look like a fixnum and will be perfectly safe in the lexicals or on the stack.
 
 *** BIND
 =(BIND n m)=
