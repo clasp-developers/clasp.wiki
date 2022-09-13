@@ -386,6 +386,17 @@ Pop the value =n= at the top of the stack, then pop the next =n= values off the 
 
 Pop the function at stack top, and call it with the =values= register as the argument.
 
+*** Additional stack manipulation instructions
+The following instructions are used to optimize local GO and RETURN-FROM (that is, exits in the same function)
+
+=(SAVE-SP m)=
+
+Saves the current stack pointer in frame slot =m=.
+
+=(RESTORE-SP m)=
+
+Restore the current stack pointer in frame slot =m=.
+
 **** Note
 An alternative design for the =MV-CALL= instructions goes like this:
 
