@@ -99,64 +99,6 @@ For =CALL-RECEIVE-ONE=, the first return value of the call is pushed to the stac
 
 For =CALL-RECEIVE-FIXED=, the =m= return values of the call are each pushed on the stack. Defaulting to =NIL= is done for unsupplied values.
 
-*** CALL-ENTRY (added by meister Sep 11, 2022)
-=(CALL-ENTRY n)= 
-
-NOTE: I think this may be handled by a simple CALL instruction. I think I can inject entry-points directly into forms and have the bytecode compiler compile them.
-
-calls the entry-point =*(stack - n)= with nargs n and arguments =*(stack - n + 1), *(stack - n + 2), ... *(stack - 1)=. 
-It treats the entry-point at =*(stack - n)= as the address to call. After the call returns, these stack arguments appear to have been consumed.  It calls the function as return_type (function-pointer)(T_O* closure=NULL, size_t nargs, T_O* args ).
-
-NOTE: I'm a little unsure what to do with the lcc_closure - it's going to be NULL
-
-Currently the ENTRY0 of each C++ exposed function looks like this...
-```
-  static inline gctools::return_type entry_point_n(core::T_O* lcc_closure, size_t lcc_nargs, core::T_O** lcc_args )
-  {
-    MyType* closure = gctools::untag_general<MyType*>((MyType*)lcc_closure);
-    INCREMENT_FUNCTION_CALL_COUNTER(closure);
-    MAKE_STACK_FRAME(frame,sizeof...(ARGS));
-    MAKE_SPECIAL_BINDINGS_HOLDER(numSpecialBindings, specialBindingsVLA,
-                                 lisp_lambdaListHandlerNumberOfSpecialVariables(closure->_lambdaListHandler));
-    core::StackFrameDynamicScopeManager scope(closure->_lambdaListHandler, numSpecialBindings,specialBindingsVLA,frame,sizeof...(ARGS));
-    lambdaListHandler_createBindings(closure->asSmartPtr(),closure->_lambdaListHandler,&scope, lcc_nargs, lcc_args  );
-    core::MultipleValues& returnValues = core::lisp_multipleValues();
-    std::tuple<translate::from_object<ARGS,PUREOUTS>...> all_args(arg_tuple<0,Pols,ARGS...>::goFrame(frame->arguments()));
-    return apply_and_return<RT,Pols,decltype(closure->fptr),decltype(all_args)>::go(returnValues,std::move(closure->fptr),std::move(all_args));
-  }
-```
-
-If we wrapped exposed functions in bytecode wrappers then we could simplify this to...
-```
-  static inline gctools::return_type entry_point_n(core::T_O* lcc_closure, size_t lcc_nargs, core::T_O** lcc_args )
-  {
-    core::MultipleValues& returnValues = core::lisp_multipleValues();
-    std::tuple<translate::from_object<ARGS,PUREOUTS>...> all_args(arg_tuple<0,Pols,ARGS...>::goFrame(lcc_args));
-    return apply_and_return<RT,Pols,decltype(closure->fptr),
-                    decltype(all_args)>::go(returnValues,NULL /* lcc_closure is NULL */,std::move(all_args));
-  }
-```
-
-Note the idea needs to use entry-points otherwise it won't work with snapshot save/load.  
-Hardcoding addresses like I was first thinking this won't survive snapshot save/load.
-I'll have to use entry-points.  *But then how is this different from a regular call?*
-
-The wrapper would look like:
-```
-(lambda (arg0 &optional arg1 &key (arg2 arg2default))
-    (cmp:call-cxx <entry-point> arg0 arg1 ... argN))
-```
-
-It would then generate the bytecode...
-```
-const <index-for-entry-point>
-<code-for-arg0>
-<code-for-arg1>
-...
-<code-for-argN>
-CALL-CXX N
-```
-
 *** BIND
 =(BIND n m)=
 
