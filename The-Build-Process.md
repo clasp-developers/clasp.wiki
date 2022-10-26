@@ -2,7 +2,7 @@ This is an informational page describing how Clasp's build process works, mostly
 
 # Build system
 
-Clasp is built using [ninja](https://ninja-build.org/) along with a custom metabuilder called Koga, which lives in `src/koga`. Koga is a lisp program that will generally be run in SBCL. Based on the configuration it's given, Koga will produce `.ninja` files containing the actual "low level" build instructions. These can then be used by `ninja` to build Clasp. This is used for both C++ code and Lisp code. For Lisp code built late in the process, the actual file lists may be part of normal [ASDF](https://asdf.common-lisp.dev/) system definitions rather than listed in the cscript.
+Clasp is built using [Ninja](https://ninja-build.org/) along with a custom metabuilder called Koga, which lives in `src/koga`. Koga is a lisp program that will generally be run in SBCL. Based on the configuration it's given, Koga will produce `.ninja` files containing the actual "low level" build instructions and various other script files needed by the build. These can then be used by Ninja to build Clasp. This is used for both C++ code and Lisp code. For Lisp code built late in the process, the actual file lists may be part of normal [ASDF](https://asdf.common-lisp.dev/) system definitions rather than listed in the cscript.lisp files while are used to specify file lists and library dependencies.
 
 ## Koga's directions
 
@@ -34,7 +34,7 @@ The "cclasp" stage in Koga also includes two modules, ASDF and serve-event.
 
 ## `eclasp`
 
-TODO
+When Clasp is compiled with extensions such as Cando an additional image is built called eclasp. This image is built from the compiled results of the standard library (cclasp image) along with the additional lisp source files in each extension's ASDF definition. For extended Clasp implementations such as Cando this makes startup much faster since the standard library and the Lisp code needed by extensions is pre-compiled into a single image.
 
 # Other development builds
 
@@ -50,7 +50,7 @@ The analysis takes minutes to hours even on a good machine, and only needs to be
 
 ## Virtual machine definitions
 
-The C++ header used to define the virtual machine, as well as the "dtree" virtual machine used for discriminating functions, is generated from the canonical Lisp definition. This lisp definition lives in `src/lisp/kernel/cmp/bytecode-machines.lisp`. The file exports a function `generate-virtual-machine-header`, which is used during build to produce `virtualMachine.h`, the VM header. More conveniently, Koga produces a script `generate-vm-header.lisp` that will do this when loaded.
+The C++ header used to define the virtual machine, as well as the "dtree" virtual machine used for discriminating functions, is generated from the canonical Lisp definition. This lisp definition lives in `src/lisp/kernel/cmp/bytecode-machines.lisp`. The file exports a function `generate-virtual-machine-header`, which is used during build to produce `virtualMachine.h`, the VM header.
 
 A third virtual machine is used in the FASL format to produce Lisp objects. This definition lives in `src/lisp/kernel/cmp/cmpliteral.lisp`. The function `literal::build-c++-machine` can be used to generate the relevant code. This is checked into version control as `src/core/byte-code-interpreter.cc` rather than being generated during build. Regeneration is not required except when the FASL VM has been altered.
 
