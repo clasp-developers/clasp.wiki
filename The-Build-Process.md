@@ -1,4 +1,4 @@
-This is an informational page describing how Clasp's build process works, mostly intended for Clasp developers. If you just want to know how to build Clasp, see [Building and Installing from Source](wiki/Building-and-Installing-from-Source).
+This is an informational page describing how Clasp's build process works, mostly intended for Clasp developers. If you just want to know how to build Clasp, see [Building and Installing from Source](Building-and-Installing-from-Source).
 
 # Build system
 
@@ -10,7 +10,7 @@ Koga puts together build instructions primarily by looking for files called `csc
 
 # Scraping
 
-The first step of the build process is the "scraper". The scraper, which lives in `src/scraper`, is a Lisp program (run in SBCL) that runs the Clang preprocessor on the C++ portions of Clasp's source code in order to build up the initially exposed Lisp environment. This is allows some of Clasp's lisp-accessible functions and classes to be written in C++. See [Source Scraping Markup](wiki/Source-Scraping-Markup) for more information on scraper markup.
+The first step of the build process is the "scraper". The scraper, which lives in `src/scraper`, is a Lisp program (run in SBCL) that runs the Clang preprocessor on the C++ portions of Clasp's source code in order to build up the initially exposed Lisp environment. This is allows some of Clasp's lisp-accessible functions and classes to be written in C++. See [Source Scraping Markup](Source-Scraping-Markup) for more information on scraper markup.
 
 The scraper will output several C++ header files into the build's `generated/` directory. When building with precise garbage collection, it will also output `clasp_gc.cc`, which contains information for the garbage collector on how objects are laid out. This garbage collection information is gathered by a different process; see "The Static Analyzer" below.
 
@@ -20,7 +20,7 @@ Using the scraper output, Clasp can now be compiled, starting with iclasp.
 
 ## `iclasp`
 
-`iclasp` is the initial version of Clasp, written in C++. `iclasp` is a mostly functional Common Lisp, but some standard facilities are missing, e.g. CLOS and `compile-file`, as they will be defined later in Lisp. The evaluator at this stage is written to use the virtual machine: A compiler written in C++ compiles Lisp, targeting the VM, which is also written in C++. See [Virtual machine design](wiki/Virtual-machine-design) elsewhere on the wiki for more detail on the virtual machine.
+`iclasp` is the initial version of Clasp, written in C++. `iclasp` is a mostly functional Common Lisp, but some standard facilities are missing, e.g. CLOS and `compile-file`, as they will be defined later in Lisp. The evaluator at this stage is written to use the virtual machine: A compiler written in C++ compiles Lisp, targeting the VM, which is also written in C++. See [Virtual machine design](Virtual-machine-design) elsewhere on the wiki for more detail on the virtual machine.
 
 iclasp is already capable of calling the scraped C++ functions, including the LLVM functions (the `llvm-sys` package).
 
