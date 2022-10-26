@@ -1,85 +1,58 @@
+This is an informational page describing how Clasp's build process works, mostly intended for Clasp developers. If you just want to know how to build Clasp, see [Building and Installing from Source](wiki/Building-and-Installing-from-Source).
+
+# Build system
+
+Clasp is built using [ninja](https://ninja-build.org/) along with a custom metabuilder called Koga, which lives in `src/koga`. Koga is a lisp program that will generally be run in SBCL. Based on the configuration it's given, Koga will produce `.ninja` files containing the actual "low level" build instructions. These can then be used by `ninja` to build Clasp. This is used for both C++ code and Lisp code. For Lisp code built late in the process, the actual file lists may be part of normal [ASDF](https://asdf.common-lisp.dev/) system definitions rather than listed in the cscript.
+
+## Koga's directions
+
+Koga puts together build instructions primarily by looking for files called `cscript.lisp` within Clasp's source directories. These are Lisp files primarily containing calls to the `koga:sources`, which registers source files and directories in Koga.
+
+# Scraping
+
+The first step of the build process is the "scraper". The scraper, which lives in `src/scraper`, is a Lisp program (run in SBCL) that runs the Clang preprocessor on the C++ portions of Clasp's source code in order to build up the initially exposed Lisp environment. This is allows some of Clasp's lisp-accessible functions and classes to be written in C++. See [Source Scraping Markup](wiki/Source-Scraping-Markup) for more information on scraper markup.
+
+The scraper will output several C++ header files into the build's `generated/` directory. When building with precise garbage collection, it will also output `clasp_gc.cc`, which contains information for the garbage collector on how objects are laid out. This garbage collection information is gathered by a different process; see "The Static Analyzer" below.
+
 # Bootstrap Stages
 
-See also [docs/bootstrap.rst](https://github.com/clasp-developers/clasp/blob/dev/docs/bootstrap.rst) until the two get merged.
+Using the scraper output, Clasp can now be compiled, starting with iclasp.
 
 ## `iclasp`
-is an interpreter for a subset of CL written in C++.
 
-iclasp is already capable of calling the LLVM functions (see the `llvm-sys` package).
+`iclasp` is the initial version of Clasp, written in C++. `iclasp` is a mostly functional Common Lisp, but some standard facilities are missing, e.g. CLOS and `compile-file`, as they will be defined later in Lisp. The evaluator at this stage is written to use the virtual machine: A compiler written in C++ compiles Lisp, targeting the VM, which is also written in C++. See [Virtual machine design](wiki/Virtual-machine-design) elsewhere on the wiki for more detail on the virtual machine.
 
-iclasp expands macros repeatedly, every time they are reached. This makes it rather slow with `loop` and friends.
+iclasp is already capable of calling the scraped C++ functions, including the LLVM functions (the `llvm-sys` package).
 
-## `aclasp`
-is iclasp after loading a minimal CL system that is capable of `compile-file`-ing a subset of CL. aclasp is written in  this subset of CL, i.e. aclasp is just smart enough to self-compile. `compile-file` happens by calling the LLVM machinery at runtime.
-
-`./waf build_rboehm` starts iclasp and has it load the aclasp Common Lisp source code as interpreted code; i.e. absolutely no Common Lisp compilation happens up to this point.
-
-At this point aclasp is used to compile itself (i.e. calling `compile-file` on the CL source files that are implementing aclasp). When a file is successfully compiled, it is loaded into the running image, which leads to a gradual speedup of this process of compilation.
-
-`./waf build_aboehm` then links the `compile-file`'d code into a fasl called `aclasp-boehm-image.fasl`. Run `iclasp-boehm` with this image and you get what you get when you run `./waf build_rboehm`, but everything is compiled now (i.e. faster).
-
-## `bclasp`
-is aclasp compiling and loading a few more files that turn aclasp into a complete CL system that is now able to run [Cleavir](http://metamodular.com/cleavir.pdf), which is a modern full-blown CL compiler that requires full CL support to run, CLOS included.
+While the virtual machine compiler implements all of the basic Lisp semantics, and performs some general optimizations, it is more geared towards simple and fast compilation than fully optimizing.
 
 ## `cclasp`
-is the self-compilation of/with Cleavir, i.e. it's created by loading Cleavir into `bclasp` and using it to recompile everything.
 
-# Plans for a bootstrap refactor
+Once iclasp is built, it is used to compile and load the standard library, as well as the Cleavir-based compiler. `iclasp` with these components built is called `cclasp`, or just Clasp, and it is a full Common Lisp. When building without extensions, this will be the final product. Clasp uses Cleavir to compile Lisp to native code, but the VM is still used when heavy optimization is not required.
 
-## Current issues and rationale for a refactor
-* The same codebase is used to build all the different stages of the bootstrap. Because of this the code has many `#+(or bclasp cclasp)` like reader conditionals, and parts of the codebase includes compromises only to be able to execute it an early (dumb) stage of the bootstrap.
-* Changing the runtime (e.g. memory layout, GC kind/operation, supported object types, etc) must be done so that it works throughout all the stages of the bootstrap, even though they are often unnecessary complexity for the earlier stages that are only used as an intermediate jumping stone to bring the later stages to life.
-* The codebase is harder to understand/approach because of the lost clarity and the sheer size that is there even in the early stages.
-* When the stages are properly isolated, i.e. stage-n only uses a well defined artifact of stage-n-1, and only to produce link artifacts for stage-n, then rebuilding earlier stages should be needed much less frequently, and opens up more freedom to change the runtime in later stages.
-* The build scripts for independent stages will become much simpler; i.e. all of the `stage_char` related stuff can be eliminated.
+The "cclasp" stage in Koga also includes two modules, ASDF and serve-event.
 
-## Requirements (plus the optional ones)
+## `eclasp`
 
-* Be able to bootstrap from multiple "ground floor", i.e. clang (currently) and CL (hypothetical for now)
+TODO
 
-## Proposed design
+# Other development builds
 
-* Create a git branch for each stage from the current `dev`:
-  * stage-1 - what's currently called iclasp
-  * stage-2 - aclasp
-  * stage-3 - bclasp
-  * stage-4 - cclasp
-  * stage-5+ - as needed when we need to introduce a new feature that we want to use/rely on in Cleavir, or other parts of the runtime or compiler implementation.
-* `dev` or `master` will always hold the currently latest stage
-* A `bootstrap.sh` or equivalent in the latest stage will automatically check out the git branches for the earlier stages in a row, and build them one after the other. By time it should be a rare occasion that this needs to be repeated more than once per checkout.
-* The build script of stage-n will assume some knowledge of stage-n-1 (i.e. it will refer to files like `../stage-n-1/build/boehm/clasp.exe`, etc)
-* Each stage must be buildable using only these:
-  * the assumed external toolchain (clang, python, shell, CL for the scraper, etc)
-  * the build output of stage n-1
-  * the source code found in the git branch of stage-n
+A few other processes are relevant to building, but should only have to be used by Clasp developers.
 
-## Vision
-The current codebase will be branched/duplicated into 4 new branches for the stages, and whatever is not needed will be deleted from them. This will make the early stages much simpler/smaller, and also allow the later stages to assume a much smarter compiler/environment which leads to cleaner code.
+## The static analyzer
 
-Later on patches can be selectively cherry-picked from later stages into earlier stages as needed, e.g. in case an important bug is fixed in the runtime part, or some optimizations may be backported.
+The static analyzer is a Clang-based Lisp program that performs a deeper analysis of C++ source code than the preprocessor-based scraper is capable of. The analyzer looks through class and structure definitions and outputs a `.sif` file describing them. As mentioned above, this Scraper InFormation is used by the scraper to generate code for precise garbage collection. This analysis must be run separately for every combination of Clasp and extensions (e.g. Clasp by itself has one sif, and Clasp+Cando has another sif) as extensions can add C++ classes/structures with new layout information.
 
-Introduction of new stages will be a rare event, and they are independent of clasp versions/releases. A new stage is only needed when we want to use a new feature in the compiler implementation itself.
+The analyzer program must itself be run in Clasp, because it uses Clang's ASTMatchers and other analysis libraries quite directly using Clasp's C++ interoperation rather than a foreign function interface. As such, to run the analyzer, you will generally need to build Clasp _without_ precise garbage collection (i.e. the "boehm" targets), and then use this imprecise Clasp to analyze Clasp's source files.
 
-Examples for new stages:
-* We introduce first-class memory spaces, and we want to optimize the compiler by utilizing this feature to optimize GC performance while compiling by creating and throwing away heaps .
-* We want to introduce a new generic method caching machinery that also requires support in the runtime (extra complexity in the C++ code).
-* We want to write a new GC in CL.
+The analysis takes minutes to hours even on a good machine, and only needs to be done when the definition of a Lisp-accessible structure or class has its memory layout changed, so the sif is checked into version control (as `src/analysis/clasp_gc.sif`, etc.) rather than being regenerated each build. If you do need to run the analyzer, Koga generates an `analysis` target for ninja, or you can use the `analyze` script to run the analyzer on both Clasp and Cando.
 
-In effect each stage will be similar to a cross compilation from one arch to a completely different arch; i.e. ideally, properly set up algorithms should catch the situations when anything in stage-n is referred to while producing the link artifacts for stage-n+1.
+## Virtual machine definitions
 
-## Open questions
+The C++ header used to define the virtual machine, as well as the "dtree" virtual machine used for discriminating functions, is generated from the canonical Lisp definition. This lisp definition lives in `src/lisp/kernel/cmp/bytecode-machines.lisp`. The file exports a function `generate-virtual-machine-header`, which is used during build to produce `virtualMachine.h`, the VM header. More conveniently, Koga produces a script `generate-vm-header.lisp` that will do this when loaded.
 
-* Would it be possible to eliminate the SBCL dependency by not running the scraper when building the earlier stages (or checking in the scraper output into the repo), and then running the scraper for a later stage using an earlier stage instead of SBCL? -- not really possible, because without the scraper aclasp cannot call into LLVM.
-* The stage-n naming convention doesn't accommodate for multiple "ground floors". 
-
-# Building with extensions
-
-## Requiremens for the build infrastructure
-
-The build script of extensions must be able to do at least the following:
-* register .cc/.h files for inclusion
-* register .lisp files for inclusion
-* register link artifacts for the linking of the final exe
+A third virtual machine is used in the FASL format to produce Lisp objects. This definition lives in `src/lisp/kernel/cmp/cmpliteral.lisp`. The function `literal::build-c++-machine` can be used to generate the relevant code. This is checked into version control as `src/core/byte-code-interpreter.cc` rather than being generated during build. Regeneration is not required except when the FASL VM has been altered.
 
 # Notes
 ## Relevant IRC discussions
