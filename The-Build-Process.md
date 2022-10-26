@@ -54,6 +54,10 @@ The C++ header used to define the virtual machine, as well as the "dtree" virtua
 
 A third virtual machine is used in the FASL format to produce Lisp objects. This definition lives in `src/lisp/kernel/cmp/cmpliteral.lisp`. The function `literal::build-c++-machine` can be used to generate the relevant code. This is checked into version control as `src/core/byte-code-interpreter.cc` rather than being generated during build. Regeneration is not required except when the FASL VM has been altered.
 
+## Unicode
+
+Clasp uses Unicode. To keep up with the periodic changes in Unicode, we have a subsystem to automatically generate Unicode-related Lisp definitions from the canonical UnicodeData.txt and other files. This is hooked up in Koga so that just building the `update-unicode` target will automatically download the Unicode files from [upstream Unicode](https://unicode.org), parse them, and generate the files. The generated files are checked into source control as `src/core/character-generated.cc` and `tools-for-build/character-names.sexp`. This is not run automatically when building Clasp, as it only needs to be done when the Unicode definition has changed.
+
 # Notes
 ## Relevant IRC discussions
 * [here](https://irclog.tymoon.eu/freenode/clasp?around=1531339773#1531339773) drmeister is talking about plans on how to refactor the current startup into saving images
