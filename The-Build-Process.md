@@ -2,7 +2,7 @@ This is an informational page describing how Clasp's build process works, mostly
 
 # Build system
 
-Clasp is built using [Ninja](https://ninja-build.org/) along with a custom metabuilder called Koga, which lives in `src/koga`. Koga is a lisp program that will generally be run in SBCL. Based on the configuration it's given, Koga will produce `.ninja` files containing the actual "low level" build instructions and various other script files needed by the build. These can then be used by Ninja to build Clasp. This is used for both C++ code and Lisp code. For Lisp code built late in the process, the actual file lists may be part of normal [ASDF](https://asdf.common-lisp.dev/) system definitions rather than listed in the cscript.lisp files while are used to specify file lists and library dependencies.
+Clasp is built using [Ninja](https://ninja-build.org/) along with a custom metabuilder called Koga, which lives in `src/koga`. Koga is a lisp program that will generally be run in SBCL. Based on the configuration it's given, Koga will produce `.ninja` files containing the actual "low level" build instructions and various other script files needed by the build. These can then be used by Ninja to build Clasp. This is used for both C++ code and Lisp code. For Lisp code built late in the process, the actual file lists may be part of normal [ASDF](https://asdf.common-lisp.dev/) system definitions rather than listed in the cscript.lisp files which are used to specify file lists and library dependencies.
 
 ## Koga's directions
 
