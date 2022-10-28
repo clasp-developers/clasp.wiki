@@ -123,7 +123,7 @@ There are two types of floats, `single-float` and `double-float`. `short-float` 
 
 ## Characters
 
-Clasp supports Unicode by default. `code-char` and `char-code` work with Unicode codepoints. Unicode character names are also supported, e.g. `(princ #\GREEK_SMALL_LETTER_LAMDA) -> λ`. `(defun λ(n)(* 2 n)) (λ 32) -> 62`is also possible.
+Clasp supports Unicode by default. `code-char` and `char-code` work with Unicode codepoints. Unicode character names are also supported, e.g. `(princ #\GREEK_SMALL_LETTER_LAMDA) -> λ`. `(defun λ(n)(* 2 n)) (λ 32) -> 64`is also possible.
 
 Type `character` includes all characters in Unicode. Type `base-char` includes only single byte characters, i.e. Basic Latin and Latin-1 Supplement.
 
