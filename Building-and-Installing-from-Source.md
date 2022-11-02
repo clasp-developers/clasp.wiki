@@ -11,7 +11,7 @@ pacman -S binutils boost clang gmp fmt libunwind llvm ninja sbcl
 
 ## Debian/Ubuntu
 ```sh
-apt install -y binutils-gold clang-114 libclang-14-dev libfmt-dev libboost-dev libclang-cpp14-dev libelf-dev libgmp-dev libunwind-dev llvm-14 ninja-build sbcl pkg-config
+apt install -y binutils-gold clang-14 libclang-14-dev libfmt-dev libboost-dev libclang-cpp14-dev libelf-dev libgmp-dev libunwind-dev llvm-14 ninja-build sbcl pkg-config
 ```
 
 ## Fedora
