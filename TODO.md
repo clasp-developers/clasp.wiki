@@ -14,6 +14,7 @@
       * use bytecode for make-load-form at all times
 * Documentation
   * clbind reference
-  * full documentation in general
-   * pull from docstrings?
-   * Staple? (See kpoeck's pages on wiki, etc.)
+  * full references in general
+    * pull from docstrings?
+    * Staple? (See kpoeck's pages on wiki, etc.)
+  * use github actions to build from source + push to website automatically (artifacts looks good?)
