@@ -1,0 +1,19 @@
+* Cleanup
+  * Remove MPS
+  * Remove boost::mpl in clbind
+  * Move faso machine to bytecode-machines
+* Features
+  * Packed structs
+  * MMTk
+  * Bytecode
+    * Source info w/ karlosz system
+    * Write up comparison of JIT mechanisms (save source vs. build IR from bytecode)
+      * Implement the better one
+    * Improve syntax error messages
+    * compile-file & dumpability
+      * use bytecode for make-load-form at all times
+* Documentation
+  * clbind reference
+  * full documentation in general
+   * pull from docstrings?
+   * Staple? (See kpoeck's pages on wiki, etc.)
