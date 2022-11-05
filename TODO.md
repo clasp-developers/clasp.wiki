@@ -4,6 +4,8 @@
   * Move faso machine to bytecode-machines
   * c++ write system - `__repr__` and `_rep_` and `__write__` and what's going on
   * Clean up Clasp API use in Cando - present a clean documented interface
+  * Remnants of old stuff, to wipe
+    * OLD_SERIALIZE, XML_ARCHIVE
 * Features
   * Packed structs
   * MMTk
