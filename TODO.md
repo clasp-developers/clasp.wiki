@@ -6,6 +6,8 @@
   * Clean up Clasp API use in Cando - present a clean documented interface
   * Remnants of old stuff, to wipe
     * OLD_SERIALIZE, XML_ARCHIVE
+    * BF?
+  * `-Wimplicit-fallthrough` correctness
 * Features
   * Packed structs
   * MMTk
