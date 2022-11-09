@@ -50,9 +50,9 @@ The analysis takes minutes to hours even on a good machine, and only needs to be
 
 ## Virtual machine definitions
 
-The C++ header used to define the virtual machine, as well as the "dtree" virtual machine used for discriminating functions, is generated from the canonical Lisp definition. This lisp definition lives in `src/lisp/kernel/cmp/bytecode-machines.lisp`. The file exports a function `generate-virtual-machine-header`, which is used during build to produce `virtualMachine.h`, the VM header.
+The virtual machine, the "dtree" virtual machine used for discriminating functions, and the "literals" virtual machine used to construct objects during FASO loading are all defined in `src/lisp/kernel/cmp/bytecode-machines.lisp`. During build, a function in this file, `generate-virtual-machine-header`, is called to produce `virtualMachine.h`, which contains the definitions used in C++.
 
-A third virtual machine is used in the FASL format to produce Lisp objects. This definition lives in `src/lisp/kernel/cmp/cmpliteral.lisp`. The function `literal::build-c++-machine` can be used to generate the relevant code. This is checked into version control as `src/core/byte-code-interpreter.cc` rather than being generated during build. Regeneration is not required except when the FASL VM has been altered.
+Note that these definitions inclue the instruction opcodes and formats, not the actual machine operations. Those are implemented in, respectively, `bytecode.cc`, `funcallableInstance.cc`, and `compiler.cc`, all in `src/core`.
 
 ## Unicode
 
