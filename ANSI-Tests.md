@@ -1,6 +1,59 @@
-# The Common Lisp ANSI tests tuned for clasp by kpoeck are now integrated in koga and can be run like:
+# ANSI tests
 
-`ninja -C build ansi-test`
+After building from source the complete ANSI test suite can be by executing the following:
 
+```sh
+ninja -C build ansi-test
+```
 
-Find older documentation here: https://gitlab.common-lisp.net/kpoeck/ansi-test/wikis/How-to-run-the-tests-for-clasp
+The tests can be configured by adding the following features using the `CLASP_FEATURES` 
+environment variable.
+
+- `:ansi-dont-quit` — don't exit after the run, good for debugging
+- `:ansi-dont-start` — don't start the tests (just load everything)
+- `:ansi-compile-tests` — compile tests before execution
+- `:ansi-partial-execution` - specify the subsets of the test to be run
+  * `:ansi-load-symbols`
+  * `:ansi-load-eval-and-compile`
+  * `:ansi-load-data-and-control-flow`
+  * `:ansi-load-iteration`
+  * `:ansi-load-objects`
+  * `:ansi-load-conditions`
+  * `:ansi-load-cons`
+  * `:ansi-load-arrays`
+  * `:ansi-load-hash-tables`
+  * `:ansi-load-packages`
+  * `:ansi-load-numbers`
+  * `:ansi-load-sequences`
+  * `:ansi-load-structures`
+  * `:ansi-load-types-and-class`
+  * `:ansi-load-strings`
+  * `:ansi-load-characters`
+  * `:ansi-load-pathnames`
+  * `:ansi-load-files`
+  * `:ansi-load-streams`
+  * `:ansi-load-printer`
+  * `:ansi-load-reader`
+  * `:ansi-load-system-construction`
+  * `:ansi-load-environment`
+  * `:ansi-load-misc`
+
+For example, to run only the printer tests
+
+```sh
+CLASP_FEATURES=ansi-partial-execution,ansi-load-printer ninja -C build ansi-test
+```
+# Random Tester
+
+The random tester can be run by executing
+
+```sh
+ninja -C build test-random-integer
+```
+
+The tests can be configured with the `RANDOM_INT_SIZE`, `RANDOM_INT_VARIABLES` and 
+`RANDOM_INT_ITERATIONS` environment variables. For example
+
+```sh
+RANDOM_INT_SIZE=100 RANDOM_INT_VARIABLES=4 RANDOM_INT_ITERATIONS=10000 ninja -C build test-random-integer
+```
