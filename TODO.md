@@ -8,6 +8,7 @@
     * OLD_SERIALIZE, XML_ARCHIVE
     * BF?
   * `-Wimplicit-fallthrough` correctness
+  * Stop using MPI mpz (#1336)
 * Features
   * Packed structs
   * MMTk
