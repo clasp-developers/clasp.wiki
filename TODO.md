@@ -2,7 +2,7 @@
   * Remove MPS
   * ~~Remove boost::mpl in clbind~~
   * ~~Move faso machine to bytecode-machines~~
-  * c++ write system - `__repr__` and `_rep_` and `__write__` and what's going on
+  * c++ write system - `__repr__` and `_rep_` and `__write__` and what's going on. yitzi made some progress
   * Clean up Clasp API use in Cando - present a clean documented interface
   * Remnants of old stuff, to wipe
     * OLD_SERIALIZE, XML_ARCHIVE
@@ -14,7 +14,7 @@
   * MMTk
   * Bytecode
     * Source info w/ karlosz system
-    * Write up comparison of JIT mechanisms (save source vs. build IR from bytecode)
+    * ~~Write up comparison of JIT mechanisms (save source vs. build IR from bytecode)~~
       * Implement the better one
     * Improve syntax error messages
     * compile-file & dumpability
