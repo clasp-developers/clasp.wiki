@@ -43,6 +43,15 @@ For example, to run only the printer tests
 ```sh
 CLASP_FEATURES=ansi-partial-execution,ansi-load-printer ninja -C build ansi-test
 ```
+
+# Running a subset
+
+A subset of the ANSI tests may be run by using the `ANSI_TEST_SUBSET` environment variable and the ansi-test-subset target.
+
+```sh
+ANSI_TEST_SUBSET=FORMAT.C.2A,FORMATTER.C.2A ninja -C build ansi-test-subset
+```
+
 # Random Tester
 
 The random tester can be run by executing
