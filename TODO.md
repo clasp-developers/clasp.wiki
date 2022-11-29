@@ -19,6 +19,7 @@
     * Improve syntax error messages
     * compile-file & dumpability
       * use bytecode for make-load-form at all times
+  * Unify single-dispatch generics
 * Documentation
   * clbind reference
   * full references in general
