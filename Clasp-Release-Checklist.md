@@ -12,4 +12,6 @@ The following steps should be followed when releasing a new Clasp version.
 10. Verify that the GitHub tests pass
 11. Convert the draft release to a current release
 12. Restore repos.sexp and commit
-13. Check `git describe` again. The response should be `X.Y.Z-1`
+13. Check `git describe` again. The response should be `X.Y.Z-1-g<HASH>`
+14. Start the homebrew version bump action
+15. Start the nightly build action
