@@ -15,3 +15,5 @@ The following steps should be followed when releasing a new Clasp version.
 13. Check `git describe` again. The response should be `X.Y.Z-1-g<HASH>`
 14. Start the homebrew version bump action
 15. Start the nightly build action
+16. Update the versioned Arch packages
+17. Update the git Arch packages
