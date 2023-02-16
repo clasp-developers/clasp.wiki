@@ -28,7 +28,9 @@ brew install boost gmp fmt libunwind-headers llvm ninja pkg-config sbcl
 
 Start with a clean Clasp clone (https://github.com/clasp-developers/clasp) on the `main` branch. Then execute the following steps...
 
-1. Configure the system and create the build files with `./koga`. ArchLinux may require `./koga --broken-stdlib` due an outstanding issue with LLVM14's JSON implementation.
+1. Configure the system and create the build files with `./koga`. ArchLinux may require `./koga --broken-stdlib` due an outstanding issue with LLVM14's JSON implementation. By default SBCL will be used by koga and ninja during the build. There is limited support for using other Lisp implementations. Specically, to another supported Lisp implemention start koga as listed below.
+   - CCL - `tail --lines=+1 | ccl --no-init --batch`
+   - ECL - `ecl --norc --shell koga`
 2. Build the system with `ninja -C build`
 3. Install the system with `sudo ninja -C build install`
 
