@@ -10,7 +10,9 @@ The primary return value is always set and valid. That is, if no values are retu
 
 Additional return values are stored in the multiple value vector, which is a thread local C array plus a size_t count of return values. The primary return value and number of return values are not usually stored in this vector, but there is space for them and it's used for abnormal returns (below).
 
-The return value structure is called `gctools::return_type` in C++, and is defined in core/lispCallingConvention.h. There is also an equivalent class, called `core::T_mv`, which is defined in gctools/multiple_value_pointers.h. It is used in C++, but somewhat sparingly - due to C++ weirdness it can't be returned in registers, so we don't use it.
+The return value structure is called `gctools::return_type` in C++, and is defined in core/lispCallingConvention.h. There is also an equivalent class, called `core::T_mv` (an alias for `core::multiple_values<T_O>` or so), which is defined in gctools/multiple_value_pointers.h. It is used in C++, but somewhat sparingly - due to C++ weirdness it can't be returned in registers, so we don't use it.
+
+A `T_mv` can be converted into a `return_type` using `T_mv::as_return_type`. A `return_type` can be converted into a `T_mv` using one of T_mv's constructors.
 
 If you're wondering why the gctools namespace thing is in the core directory, and the core namespace thing is in the gctools directory, I don't know either.
 
