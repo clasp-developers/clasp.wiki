@@ -2,7 +2,7 @@ This page documents the steps needed to build and install Clasp using the source
 
 # Requirements
 
-The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-14 is required. If your system does not provide LLVM-14 via its package manager then you will need to build it first.
+The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-15 is required. If your system does not provide LLVM-15 via its package manager then you will need to build it first.
 
 ## Arch
 ```sh
@@ -11,7 +11,7 @@ pacman -S binutils boost clang gmp fmt libunwind llvm ninja sbcl
 
 ## Debian/Ubuntu
 ```sh
-apt install -y binutils-gold clang-14 libclang-14-dev libfmt-dev libboost-dev libclang-cpp14-dev libelf-dev libgmp-dev libunwind-dev llvm-14 ninja-build sbcl pkg-config
+apt install -y binutils-gold clang-15 libclang-15-dev libfmt-dev libboost-dev libclang-cpp15-dev libelf-dev libgmp-dev libunwind-dev llvm-15 ninja-build sbcl pkg-config
 ```
 
 ## Fedora
@@ -21,7 +21,7 @@ dnf install boost-devel clang elfutils-libelf-devel fmt-devel gmp-devel libunwin
 
 ## MacOS 
 ```sh
-brew install boost gmp fmt libunwind-headers llvm ninja pkg-config sbcl
+brew install boost gmp fmt libunwind-headers llvm@15 ninja pkg-config sbcl
 ```
 
 # Building and Installing
