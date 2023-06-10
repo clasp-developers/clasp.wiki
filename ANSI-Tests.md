@@ -6,13 +6,13 @@ After building from source the complete ANSI test suite can be by executing the 
 ninja -C build ansi-test
 ```
 
-A subset of tests can be run by using the `ANSI_TEST_SUBSET` environment variable. For example to run the printer tests:
+A suite of tests can be run by using the `ANSI_TEST_SUITE` environment variable. For example to run the printer tests:
 
 ```sh
-ANSI_TEST_SUBSET=printer ninja -C build ansi-test
+ANSI_TEST_SUITE=printer ninja -C build ansi-test
 ```
 
-The following subsets are available: 
+The following suites are available: 
 
   * symbols
   * eval-and-compile
