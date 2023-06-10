@@ -27,7 +27,7 @@ The following subsets are available:
   * numbers
   * sequences
   * structures
-  * types-and-class
+  * types-and-classes
   * strings
   * characters
   * pathnames
