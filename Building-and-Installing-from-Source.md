@@ -72,15 +72,11 @@ with the following values. These options can also be passed directly to koga via
 
 * `:skip-sync` — A list of repository names to avoid syncing. This is useful if you are doing development on an extension such as Cando.
 * `:build-mode` — Define how clasp is built. [default :faso]
-  - `:bitcode` compiles to bitcode and thinLTO is used to link everything.
-    This gives the fastest product but linking takes a long time.
-  - `:object` produces object files and regular linking is used.
-    This is probably not as fast as bitcode (maybe a few percent slower)
-    but it links fast.
-  - `:faso` generates faso files. This is good for development.
-  - `:fasobc` generates fasobc files.
-  - `:fasoll` generates fasoll files.
-  - `:fasl` generates fasl files.
+  - `:faso` generates faso (LLVM binary) files.
+  - `:fasobc` generates fasobc (LLVM bitcode) files.
+  - `:fasoll` generates fasoll (LLVM human readable bitcode) files.
+  - `:bytecode` compiles to bytecode. Fast compilation but slower execution.
+  - `:bytecode-faso` compiles the kernel and modules to FASO but uses bytecode on user code.
 * `:build-path` — The path for build files such as the Ninja build file. 
   [default #P"build/"]
 * `:parallel-build` — Build clasp in parallel. [default t]
