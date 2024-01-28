@@ -11,12 +11,12 @@ pacman -S binutils boost clang gmp fmt libunwind llvm ninja sbcl
 
 ## Debian/Ubuntu
 ```sh
-apt install -y binutils-gold clang-15 libclang-15-dev libfmt-dev libboost-dev libclang-cpp15-dev libelf-dev libgmp-dev libunwind-dev llvm-15 ninja-build sbcl pkg-config
+apt install -y binutils-gold clang-17 libclang-17-dev libfmt-dev libboost-dev libclang-cpp17-dev libelf-dev libgmp-dev libunwind-dev llvm-17 ninja-build sbcl pkg-config
 ```
 
 ## Fedora
 ```sh
-dnf install boost-devel clang elfutils-libelf-devel fmt-devel gmp-devel libunwind-devel llvm-devel ninja-build sbcl
+dnf install boost-devel clang clang-devel elfutils-libelf-devel fmt-devel gmp-devel libunwind-devel llvm-devel ninja-build sbcl
 ```
 
 ## MacOS 
