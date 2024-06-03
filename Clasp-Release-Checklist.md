@@ -8,7 +8,8 @@ The following steps should be followed when releasing a new Clasp version.
 6. Make an annotated tag `git tag -a X.Y.Z -m "Clasp vX.Y.Z"`
 7. Check the tag with `git describe`. The response should be `X.Y.Z`
 8. Push the tag `git push origin X.Y.Z`
-9. Create a draft release based on the tag
+9. Create archive via `./koga --extensions=cando,seqan-clasp --archive=build-source-X.Y.Z --tag=X.Y.Z`
+9. Create a draft release based on the tag and attach the archive.
 10. Verify that the GitHub tests pass
 11. Convert the draft release to a current release
 12. Restore repos.sexp and commit
