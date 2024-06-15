@@ -23,12 +23,12 @@ ENV PATH "${HOME}/.local/bin:${PATH}"
 RUN apt-get update
 RUN apt-get dist-upgrade -y
 RUN apt-get install -o Dpkg::Options::="--force-overwrite" -y \
-	binutils-gold clang-15 libboost-dev libbsd-dev libclang-cpp15-dev \
-	libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-15 ninja-build \
-	sbcl zlib1g-dev sudo locales wget git pkg-config libclang-15-dev
+	binutils-gold clang-13 libboost-dev libbsd-dev libclang-cpp13-dev \
+	libelf-dev libgmp-dev libncurses-dev libunwind-dev llvm-13 ninja-build \
+	sbcl zlib1g-dev sudo locales wget git pkg-config libclang-13-dev
 
 RUN apt-get -y install software-properties-common
-RUN add-apt-repository "deb http://apt.llvm.org/focal/ llvm-toolchain-focal-15 main"
+RUN add-apt-repository "deb http://apt.llvm.org/focal/ llvm-toolchain-focal-13 main"
 
 RUN apt-get -y install unzip
 RUN apt-get -y install cmake build-essential
@@ -56,8 +56,10 @@ RUN wget https://beta.quicklisp.org/quicklisp.lisp && \
     sbcl --non-interactive --load quicklisp.lisp --eval '(quicklisp-quickstart:install)' --eval '(ql-util:without-prompting (ql:add-to-init-file))' && \
     rm quicklisp.lisp
 
-RUN git clone https://github.com/clasp-developers/clasp.git && cd clasp &&  ./koga
-RUN cd ${HOME}/clasp && ninja -j 2 -C build
+RUN git clone https://github.com/clasp-developers/clasp.git && \
+    cd clasp && \
+    ./koga --debug-release --debug-bclasp-lisp --debug-cclasp-lisp  --debug-compiler --debug-guard --debug-verify-modules --debug-jit-log-symbols --debug-assert-type-cast --skip-sync=mps && \
+    ninja -j 2 -C build
 ```
 
 To create the docker container:
