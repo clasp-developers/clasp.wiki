@@ -2,7 +2,7 @@ This page documents the steps needed to build and install Clasp using the source
 
 # Requirements
 
-The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-15, LLVM-16, LLVM-17 or LLVM-18 is required. If your system does not provide an appropriate LLVM via its package manager then you will need to build it first.
+The build requirements of clasp must be installed before beginning the build. For each OS listed below install the packages as listed. Currently, LLVM-15, LLVM-16, LLVM-17, LLVM-18 or LLVM-19 is required. If your system does not provide an appropriate LLVM via its package manager then you will need to build it first.
 
 ## Arch
 ```sh
