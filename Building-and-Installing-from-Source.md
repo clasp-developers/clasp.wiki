@@ -21,7 +21,7 @@ dnf install boost-devel clang clang-devel elfutils-libelf-devel fmt-devel gmp-de
 
 ## MacOS 
 ```sh
-brew install boost gmp fmt libunwind-headers llvm ninja pkg-config sbcl
+brew install boost gmp fmt libunwind-headers llvm lld ninja pkg-config sbcl
 ```
 
 # Building and Installing
