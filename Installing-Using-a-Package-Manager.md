@@ -12,7 +12,7 @@ cd yay
 makepkg -si
 ```
 
-Once yay is installed you can installation Clasp with `yay clasp-cl-git` or Clasp and Cando with `yay cando-git`.
+Once yay is installed, you can install Clasp with `yay clasp-cl-git` or Clasp and Cando with `yay cando-git`.
 
 # Installing from the Nightly Homebrew Tap
 
