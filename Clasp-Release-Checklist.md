@@ -3,7 +3,7 @@ The following steps should be followed when releasing a new Clasp version.
 1. Update release notes
 2. Update debian changelog version
 3. Update version.sexp
-4. Change branch references in repos.sexp to commit references for ASDF systems in the image, i.e. cando and seqan. Save repos.sexp for restoration after the version tag.
+4. Change branch references in repos.sexp to commit references for ASDF systems in the image, i.e. cando and seqan. `./koga --pin=0`
 5. Commit changes and push
 6. Make an annotated tag `git tag -a X.Y.Z -m "Clasp vX.Y.Z"`
 7. Check the tag with `git describe`. The response should be `X.Y.Z`
@@ -12,7 +12,7 @@ The following steps should be followed when releasing a new Clasp version.
 10. Create a draft release based on the tag and attach the archive.
 11. Verify that the GitHub tests pass
 12. Convert the draft release to a current release
-13. Restore repos.sexp and commit
+13. Restore repos.sexp and commit. `./koga --pin=1`
 14. Check `git describe` again. The response should be `X.Y.Z-1-g<HASH>`
 15. Start the homebrew version bump action
 16. Start the nightly build action
